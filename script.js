@@ -116,6 +116,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        // Keep the footer year current, so it doesn't need editing every January.
+        const footer = document.getElementById('copyright2');
+        if (footer) footer.textContent = footer.textContent.replace(/\d{4}/, String(new Date().getFullYear()));
+
         const toggle = document.getElementById('themeToggle');
         if (toggle) toggle.addEventListener('click', toggleTheme);
         syncToggleState();
