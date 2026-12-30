@@ -113,6 +113,7 @@
                 } catch (error) {
                     console.error('Error loading post:', error);
                     document.getElementById('post-title').textContent = 'Could not load post';
+                    document.getElementById('post-date').textContent = '';
                     document.getElementById('blog-content').innerHTML = '<p>Error loading post. Please try again later.</p>';
                 }
             }
