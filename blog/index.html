@@ -9,43 +9,35 @@
         <script src="../script.js"></script>
     </head>
     <body>
-        <div class="rowtop">
-            <nav class="navtop" aria-label="Main">
-                <div class="navtop-inner">
-                    <ul class="navis">
-                        <li class="navi"><a href="../">Home</a></li>
-                        <li class="navi"><a href="../resume">Resume</a></li>
-                        <!-- <li class="navi"><a href="../index.html#projects">Projects</a></li> -->
-                        <li class="navi"><a href="../courses">Courses</a></li>
-                        <li class="navi"><a href="../favorites">Favorites</a></li>
-                        <li class="navi"><a href="/blog">Blog</a></li>
-                        <li class="navi"><a href="/availability/">Availability</a></li>
-                    </ul>
-                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <span class="theme-toggle-slider"></span>
-                    </button>
-                </div>
-            </nav>
-        </div>
-        <main>
-
-        <header class="site-header">
-            <div class="site-header-inner">
-                <h1 class="site-title">Michael Zuo's Blog</h1>
-                <p class="favorites-intro">Thoughts, notes, and updates.</p>
+        <nav class="navtop page" aria-label="Main">
+            <div class="navtop-inner">
+                <ul class="navis">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../resume">Resume</a></li>
+                    <li><a href="../courses">Courses</a></li>
+                    <li><a href="../favorites">Favorites</a></li>
+                    <li><a href="../blog">Blog</a></li>
+                    <li><a href="../availability">Availability</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-slider"></span>
+                </button>
             </div>
+        </nav>
+
+        <header class="site-header page">
+            <h1>Blog</h1>
+            <p>Thoughts, notes, and updates.</p>
         </header>
 
-        <section class="section2">
-            <h2>Recent Posts</h2>
+        <main class="page">
             <div class="blog-posts" id="blog-posts">
                 <p>Loading posts...</p>
             </div>
-        </section>
-
         </main>
-        <footer id="copyright">
-            <p id="copyright2">© 2026 Michael Zuo. All rights reserved.</p>
+
+        <footer class="site-footer page">
+            <p id="copyright2">© 2026 Michael Zuo</p>
         </footer>
 
         <script>
@@ -117,11 +109,10 @@
                         const postElement = document.createElement('article');
                         postElement.className = 'blog-post';
 
-                        const heading = document.createElement('h3');
+                        const heading = document.createElement('h2');
                         heading.className = 'blog-title';
                         const link = document.createElement('a');
                         link.href = 'post.html?slug=' + encodeURIComponent(post.slug);
-                        link.className = 'blog-link';
                         link.textContent = title;
                         heading.appendChild(link);
 
@@ -152,4 +143,3 @@
         </script>
     </body>
 </html>
-

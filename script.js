@@ -144,3 +144,51 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 })();
+
+// ---- Home page menu ----
+// The cursor follows the mouse, keyboard focus, or the up/down arrow keys.
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.getElementById('menu');
+    if (!menu) return;
+
+    const links = Array.from(menu.querySelectorAll('.menu-link'));
+    // Decorative, so it's added here rather than in the HTML.
+    const cursor = document.createElement('li');
+    cursor.className = 'menu-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    menu.appendChild(cursor);
+    let current = 0;
+
+    function select(i) {
+        current = i;
+        links.forEach(function (link, n) {
+            link.parentElement.classList.toggle('is-current', n === i);
+        });
+        const name = links[i].querySelector('.menu-name');
+        const y = name.getBoundingClientRect().top - menu.getBoundingClientRect().top + name.offsetHeight / 2;
+        cursor.style.transform = 'translateY(' + y + 'px)';
+    }
+
+    links.forEach(function (link, i) {
+        link.addEventListener('pointerenter', function () { select(i); });
+        link.addEventListener('focus', function () { select(i); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const inMenu = menu.contains(document.activeElement);
+        // Leave the arrow keys alone when they're needed to scroll the page.
+        const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1;
+        if (!inMenu && (scrolls || document.activeElement !== document.body)) return;
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        // The first key press moves on from whatever the cursor already points at.
+        links[(current + step + links.length) % links.length].focus();
+    });
+
+    menu.classList.add('is-ready');
+    select(0);
+    window.addEventListener('resize', function () { select(current); });
+    if (document.fonts) document.fonts.ready.then(function () { select(current); });
+});

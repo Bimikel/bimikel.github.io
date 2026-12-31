@@ -9,108 +9,58 @@
         <script src="../script.js"></script>
     </head>
     <body>
-        <div class="rowtop">
-            <nav class="navtop" aria-label="Main">
-                <div class="navtop-inner">
-                    <ul class="navis">
-                        <li class="navi"><a href="../">Home</a></li>
-                        <li class="navi"><a href="../resume">Resume</a></li>
-                        <!-- <li class="navi"><a href="../index.html#projects">Projects</a></li> -->
-                        <li class="navi"><a href="../courses">Courses</a></li>
-                        <li class="navi"><a href="../favorites">Favorites</a></li>
-                        <li class="navi"><a href="../blog">Blog</a></li>
-                        <li class="navi"><a href="/availability/">Availability</a></li>
-                    </ul>
-                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <span class="theme-toggle-slider"></span>
-                    </button>
-                </div>
-            </nav>
-        </div>
-        <main>
-
-        <header class="site-header">
-            <div class="site-header-inner">
-                <h1 class="site-title">Courses</h1>
-                <p class="favorites-intro">A collection of courses I've taken and completed.</p>
+        <nav class="navtop page" aria-label="Main">
+            <div class="navtop-inner">
+                <ul class="navis">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../resume">Resume</a></li>
+                    <li><a href="../courses">Courses</a></li>
+                    <li><a href="../favorites">Favorites</a></li>
+                    <li><a href="../blog">Blog</a></li>
+                    <li><a href="../availability">Availability</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-slider"></span>
+                </button>
             </div>
+        </nav>
+
+        <header class="site-header page">
+            <h1>Courses</h1>
+            <p>Courses I've completed at Georgia Tech. Each one links to its catalog page.</p>
         </header>
 
-        <section class="section2">
-            <h2>Course List</h2>
+        <main class="page">
             <div class="courses-columns">
-                <div class="course-column">
-                    <h3 class="column-title">Computer Science</h3>
-                    <div class="courses-list">
-                        <a href="#" data-course-num="1332" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Data Structures and Algorithms</h4>
-                            <p class="course-code">CS 1332</p>
-                        </a>
-                        <a href="#" data-course-num="2200" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Systems and Networks</h4>
-                            <p class="course-code">CS 2200</p>
-                        </a>
-                        <a href="#" data-course-num="3251" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Computer Networking</h4>
-                            <p class="course-code">CS 3251</p>
-                        </a>
-                        <a href="#" data-course-num="3511" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Honors Design and Analysis of Algorithms</h4>
-                            <p class="course-code">CS 3511</p>
-                        </a>
-                        <a href="#" data-course-num="3600" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Introduction to Artificial Intelligence</h4>
-                            <p class="course-code">CS 3600</p>
-                        </a>
-                        <a href="#" data-course-num="4400" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Database Systems</h4>
-                            <p class="course-code">CS 4400</p>
-                        </a>
-                        <a href="#" data-course-num="4641" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link">
-                            <h4>Machine Learning</h4>
-                            <p class="course-code">CS 4641</p>
-                        </a>
-                    </div>
-                </div>
-                <div class="course-column">
-                    <h3 class="column-title">Mathematics</h3>
-                    <div class="courses-list">
-                        <a href="https://math.gatech.edu/courses/math/4317" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Analysis I</h4>
-                            <p class="course-code">MATH 4317</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/3235" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Probability Theory</h4>
-                            <p class="course-code">MATH 3235</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/3236" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Statistical Theory</h4>
-                            <p class="course-code">MATH 3236</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/4221" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Stochastic Processes</h4>
-                            <p class="course-code">MATH 4221</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/3406" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Linear Algebra I &amp; II</h4>
-                            <p class="course-code">MATH 3406</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/4210" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Math Foundations of Data Science</h4>
-                            <p class="course-code">MATH 4210</p>
-                        </a>
-                        <a href="https://math.gatech.edu/courses/math/4032" target="_blank" rel="noopener noreferrer" class="course-item">
-                            <h4>Combinatorial Analysis</h4>
-                            <p class="course-code">MATH 4032</p>
-                        </a>
-                    </div>
-                </div>
+                <section>
+                    <h2>Computer Science</h2>
+                    <ul class="courses-list">
+                        <li><a href="#" data-course-num="1332" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 1332</span> <span class="course-name">Data Structures and Algorithms</span></a></li>
+                        <li><a href="#" data-course-num="2200" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 2200</span> <span class="course-name">Systems and Networks</span></a></li>
+                        <li><a href="#" data-course-num="3251" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 3251</span> <span class="course-name">Computer Networking</span></a></li>
+                        <li><a href="#" data-course-num="3511" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 3511</span> <span class="course-name">Honors Design and Analysis of Algorithms</span></a></li>
+                        <li><a href="#" data-course-num="3600" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 3600</span> <span class="course-name">Introduction to Artificial Intelligence</span></a></li>
+                        <li><a href="#" data-course-num="4400" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 4400</span> <span class="course-name">Database Systems</span></a></li>
+                        <li><a href="#" data-course-num="4641" target="_blank" rel="noopener noreferrer" class="course-item cs-course-link"><span class="course-code">CS 4641</span> <span class="course-name">Machine Learning</span></a></li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Mathematics</h2>
+                    <ul class="courses-list">
+                        <li><a href="https://math.gatech.edu/courses/math/4317" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 4317</span> <span class="course-name">Analysis I</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/3235" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 3235</span> <span class="course-name">Probability Theory</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/3236" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 3236</span> <span class="course-name">Statistical Theory</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/4221" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 4221</span> <span class="course-name">Stochastic Processes</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/3406" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 3406</span> <span class="course-name">Linear Algebra I &amp; II</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/4210" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 4210</span> <span class="course-name">Math Foundations of Data Science</span></a></li>
+                        <li><a href="https://math.gatech.edu/courses/math/4032" target="_blank" rel="noopener noreferrer" class="course-item"><span class="course-code">MATH 4032</span> <span class="course-name">Combinatorial Analysis</span></a></li>
+                    </ul>
+                </section>
             </div>
-        </section>
-
         </main>
-        <footer id="copyright">
-            <p id="copyright2">© 2026 Michael Zuo. All rights reserved.</p>
+
+        <footer class="site-footer page">
+            <p id="copyright2">© 2026 Michael Zuo</p>
         </footer>
 
         <script>
@@ -125,4 +75,3 @@
         </script>
     </body>
 </html>
-
