@@ -146,7 +146,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ---- Home page menu ----
-// The cursor follows the mouse, keyboard focus, or the up/down arrow keys.
+// The cursor and preview show only while the mouse is on a menu word, or while
+// an option is selected with the keyboard (Tab or the up/down arrow keys).
 document.addEventListener('DOMContentLoaded', function () {
     const menu = document.getElementById('menu');
     if (!menu) return;
@@ -157,21 +158,39 @@ document.addEventListener('DOMContentLoaded', function () {
     cursor.className = 'menu-cursor';
     cursor.setAttribute('aria-hidden', 'true');
     menu.appendChild(cursor);
-    let current = 0;
+    let current = -1; // -1 = nothing selected
 
     function select(i) {
+        const wasHidden = current === -1;
         current = i;
         links.forEach(function (link, n) {
             link.parentElement.classList.toggle('is-current', n === i);
         });
+        menu.classList.toggle('has-current', i !== -1);
+        if (i === -1) return;
+
         const name = links[i].querySelector('.menu-name');
         const y = name.getBoundingClientRect().top - menu.getBoundingClientRect().top + name.offsetHeight / 2;
+        // Slide between options, but appear in place when coming from hidden.
+        if (wasHidden) cursor.style.transition = 'none';
         cursor.style.transform = 'translateY(' + y + 'px)';
+        if (wasHidden) {
+            cursor.getBoundingClientRect(); // apply the position before turning sliding back on
+            cursor.style.transition = '';
+        }
+    }
+
+    // Fall back to the option selected with the keyboard, if there is one.
+    function selectFocused() {
+        select(links.findIndex(function (link) { return link.matches(':focus-visible'); }));
     }
 
     links.forEach(function (link, i) {
-        link.addEventListener('pointerenter', function () { select(i); });
-        link.addEventListener('focus', function () { select(i); });
+        const name = link.querySelector('.menu-name');
+        name.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') select(i); });
+        name.addEventListener('pointerleave', selectFocused);
+        link.addEventListener('focus', selectFocused);
+        link.addEventListener('blur', function () { select(-1); });
     });
 
     document.addEventListener('keydown', function (e) {
@@ -182,13 +201,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1;
         if (!inMenu && (scrolls || document.activeElement !== document.body)) return;
         e.preventDefault();
-        const step = e.key === 'ArrowDown' ? 1 : -1;
-        // The first key press moves on from whatever the cursor already points at.
-        links[(current + step + links.length) % links.length].focus();
+        // With nothing selected, down starts at the top and up starts at the bottom.
+        let next = e.key === 'ArrowDown' ? current + 1 : (current === -1 ? links.length : current) - 1;
+        next = (next + links.length) % links.length;
+        links[next].focus({ focusVisible: true });
     });
 
     menu.classList.add('is-ready');
-    select(0);
     window.addEventListener('resize', function () { select(current); });
-    if (document.fonts) document.fonts.ready.then(function () { select(current); });
 });
