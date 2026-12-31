@@ -253,6 +253,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     .title-photo { grid-row: 1; height: 44svh; min-height: 17rem; }
     .title-photo img { object-position: 50% 42%; }
     .menu { padding-left: 2rem; }
+    .title-foot { column-gap: 1rem; }
+    .title-foot .theme-toggle { margin-inline: -11px; }
 
     .navis { gap: 0; }
     .navis a { padding: 0.625rem 0.5rem; font-size: 0.9375rem; }
