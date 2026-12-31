@@ -78,6 +78,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // Night (dark) is the default for everyone; a theme the visitor picked wins.
     root.setAttribute('data-theme', savedTheme() || 'dark');
 
+    // ---- Sky ----
+    // From 5 to 8pm on the visitor's clock the night sky is dusk. Rechecked every
+    // minute, so it changes while the page is open.
+    function setSky() {
+        const hour = new Date().getHours();
+        root.setAttribute('data-sky', hour >= 17 && hour < 20 ? 'dusk' : 'night');
+    }
+    setSky();
+    setInterval(setSky, 60 * 1000);
+
     // Tell screen readers whether dark mode is on (the sun/moon icon is visual only).
     function syncToggleState() {
         const toggle = document.getElementById('themeToggle');
@@ -200,4 +210,50 @@ document.addEventListener('DOMContentLoaded', function () {
 
     menu.classList.add('is-ready');
     window.addEventListener('resize', function () { select(current); });
+});
+
+// ---- Living city ----
+// Cabs, a ferry and flickering windows over the skyline drawing. Purely decorative, so
+// it's added here rather than in the HTML. style.css moves everything, and hides it for
+// visitors who ask for reduced motion.
+document.addEventListener('DOMContentLoaded', function () {
+    const home = document.querySelector('.title-screen');
+    const place = home || (document.querySelector('.site-footer') && document.body);
+    if (!place) return;
+
+    const cab = '<svg class="city-cab" viewBox="0 0 24 11">' +
+        '<path fill="#ffc21f" d="M1 9V5.5l5-.8L9 1h8l3 3.7 3 .8V9z"/><path fill="#1b2350" d="M7.5 4.6 9.7 2h2.8v2.6zM13.5 2h3l2 2.6h-5z"/>' +
+        '<path fill="#fff6d0" d="M10.5 0h4v1h-4zM0 5.5h2v2H0z"/><path fill="#ff4657" d="M22 5.5h2v2h-2z"/><circle cx="6" cy="9" r="2" fill="#05071d"/><circle cx="18" cy="9" r="2" fill="#05071d"/></svg>';
+    const ferry = '<svg class="city-ferry" viewBox="0 0 134 44">' +
+        '<path fill="#e8702a" d="M4 24h126l-7 12H11zM14 11h106v13H14z"/><path fill="#f4b183" d="M12 9h110v2.5H12zM2 22.5h130V25H2z"/><path fill="#e8702a" d="M36 2h16v7H36zM82 2h16v7H82z"/>' +
+        '<path stroke="#fff0b8" stroke-width="5" stroke-dasharray="6 3" d="M18 17.5h99"/><path stroke="#ffc04a" stroke-width="1.5" opacity=".6" d="M14 38.5h106M26 42h80"/></svg>';
+    // The top of the Empire State Building, in one pair of colors.
+    const crown = function (tiers, spire) {
+        return '<svg class="city-crown" viewBox="0 0 56 108"><path fill="' + tiers + '" d="M4 106V80h7V66h7V54h20v12h7v14h7v26z"/>' +
+            '<path stroke="#070b2a" stroke-opacity=".35" stroke-width="1.6" d="M12 106V74M20 106V60M28 106V58M36 106V60M44 106V74"/>' +
+            '<path fill="' + spire + '" d="M20 54l3-34h10l3 34z"/></svg>';
+    };
+    // Left and top edges of windows in the drawing's own units: lit ones that go dark
+    // for a while, and dark ones that light up.
+    const goDark = [[1544, 508], [1564, 626], [1544, 495], [1564, 613], [1574, 626], [1657, 447], [1668, 434], [1734, 498], [1744, 498],
+        [1794, 609], [1754, 459], [1774, 537], [1764, 609], [1764, 459], [1794, 596], [1784, 511], [1838, 526], [1370, 543], [1340, 504],
+        [2294, 567], [2314, 580], [2361, 592], [2130, 530], [2071, 573], [1974, 589], [666, 620], [686, 659]];
+    const lightUp = [[1554, 626], [1564, 547], [1574, 613], [1554, 613], [1564, 587], [1754, 622], [1744, 596], [1744, 537], [1784, 622],
+        [1744, 511], [1774, 609], [1774, 550], [1774, 570], [1734, 583], [1848, 578], [1360, 595], [1330, 517], [2361, 618], [2371, 527],
+        [1954, 563], [1984, 576], [2061, 573], [676, 724], [686, 698], [636, 672]];
+    const patch = function (kind) {
+        return function (w, i) {
+            return '<i class="city-window ' + kind + '" style="left:' + (w[0] + 0.3) / 24 + '%;top:' + (w[1] - 0.3) / 9 + '%;animation-duration:' +
+                (9 + (i * 7) % 15) + 's;animation-delay:-' + (i * 5) % 19 + 's"></i>';
+        };
+    };
+
+    const life = document.createElement('div');
+    life.className = 'city-life';
+    life.setAttribute('aria-hidden', 'true');
+    life.innerHTML = '<div class="city-frame">' +
+        goDark.map(patch('goes-dark')).join('') + lightUp.map(patch('lights-up')).join('') +
+        crown('#9fd0ff', '#4f8dff') + crown('#b9f0c6', '#35b56a') + crown('#dcc2ff', '#9a5cf0') +
+        '<div class="city-road">' + cab + cab + cab + '</div>' + ferry + '</div>';
+    place.appendChild(life);
 });
