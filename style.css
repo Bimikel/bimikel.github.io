@@ -108,7 +108,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     gap: 2rem;
     padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 5vw, 5rem);
 }
-.title-intro p { max-width: 34rem; margin-top: 1rem; }
+.title-intro p { max-width: 38rem; margin-top: 1rem; }
 
 .title-photo { position: relative; }
 .title-photo img {
