@@ -233,27 +233,89 @@ document.addEventListener('DOMContentLoaded', function () {
             '<path stroke="#070b2a" stroke-opacity=".35" stroke-width="1.6" d="M12 106V74M20 106V60M28 106V58M36 106V60M44 106V74"/>' +
             '<path fill="' + spire + '" d="M20 54l3-34h10l3 34z"/></svg>';
     };
-    // Left and top edges of windows in the drawing's own units: lit ones that go dark
-    // for a while, and dark ones that light up.
-    const goDark = [[1544, 508], [1564, 626], [1544, 495], [1564, 613], [1574, 626], [1657, 447], [1668, 434], [1734, 498], [1744, 498],
-        [1794, 609], [1754, 459], [1774, 537], [1764, 609], [1764, 459], [1794, 596], [1784, 511], [1838, 526], [1370, 543], [1340, 504],
-        [2294, 567], [2314, 580], [2361, 592], [2130, 530], [2071, 573], [1974, 589], [666, 620], [686, 659]];
-    const lightUp = [[1554, 626], [1564, 547], [1574, 613], [1554, 613], [1564, 587], [1754, 622], [1744, 596], [1744, 537], [1784, 622],
-        [1744, 511], [1774, 609], [1774, 550], [1774, 570], [1734, 583], [1848, 578], [1360, 595], [1330, 517], [2361, 618], [2371, 527],
-        [1954, 563], [1984, 576], [2061, 573], [676, 724], [686, 698], [636, 672]];
-    const patch = function (kind) {
-        return function (w, i) {
-            return '<i class="city-window ' + kind + '" style="left:' + (w[0] + 0.3) / 24 + '%;top:' + (w[1] - 0.3) / 9 + '%;animation-duration:' +
-                (9 + (i * 7) % 15) + 's;animation-delay:-' + (i * 5) % 19 + 's"></i>';
-        };
+    // Everything that fades in and out, as x, y pairs in the drawing's own units.
+    const fades = {
+        // lit windows that go dark for a while, and dark ones that light up
+        'goes-dark': [
+            1537.5, 574,  1579.5, 592,  1551.5, 518,  1579.5, 482,  1551.5, 554,  1565.5, 482,  1593.5, 592,  1551.5, 482,
+            1579.5, 610,  1737.5, 546,  1765.5, 456,  1779.5, 624,  1765.5, 546,  1737.5, 624,  1751.5, 420,  1751.5, 546,
+            1751.5, 570,  1751.5, 438,  1793.5, 570,  1751.5, 510,  1765.5, 624,  1779.5, 474,  1765.5, 420,  1765.5, 528,
+            1779.5, 420,  1779.5, 570,  1779.5, 510,  1765.5, 570,  1839.5, 564,  1867.5, 600,  1895.5, 474,  1853.5, 600,
+            1867.5, 546,  1853.5, 440,  1867.5, 492,  1853.5, 510,  1839.5, 528,  1337.5, 576,  1351.5, 576,  1365.5, 522,
+            1323.5, 504,  1323.5, 576,  1500.5, 608,  1486.5, 590,  2307.5, 608,  2307.5, 572,  2307.5, 554,  2353.5, 514,
+            2353.5, 550,  2353.5, 604,  2353.5, 568,  2113.5, 504,  1986.5, 614,  2099.5, 594,  2099.5, 522,  1972.5, 542,
+            2052.5, 476,  1958.5, 614,  2024.5, 476,  2038.5, 422,  1930.5, 578,  2024.5, 422,
+            1972.5, 560,  2038.5, 458,  757.5, 602,  682.5, 665,  696.5, 539,  682.5, 629,  654.5, 683,  626.5, 647,
+            876, 753,  626.5, 629,  947.5, 658,  448.5, 553,  876, 591,  682.5, 755,  904, 555,  545.5, 556,  434.5, 733,
+            820.5, 599,  448.5, 697,  601.5, 592,
+        ],
+        'lights-up': [
+            1551.5, 536,  1579.5, 554,  1551.5, 500,  1565.5, 518,  1551.5, 574,  1593.5, 610,  1593.5, 482,
+            1765.5, 510,  1779.5, 528,  1793.5, 606,  1737.5, 588,  1765.5, 438,  1793.5, 510,  1793.5, 474,  1751.5, 528,
+            1765.5, 606,  1793.5, 420,  1793.5, 438,  1779.5, 456,  1793.5, 546,  1867.5, 564,  1881.5, 492,  1881.5, 600,
+            1867.5, 510,  1895.5, 440,  1853.5, 582,  1881.5, 528,  1365.5, 558,  1351.5, 612,  1351.5, 540,  1351.5, 522,
+            2038.5, 476,  2052.5, 458,  2038.5, 494,  2038.5, 584,  2155.5, 612,  2052.5, 620,
+            2052.5, 422,  1944.5, 560,  1944.5, 578,  1972.5, 524,  2052.5, 602,  476.5, 661,  545.5, 628,
+            743.5, 584,  890, 645,  696.5, 701,  696.5, 737,  559.5, 610,  601.5, 754,  834.5, 743,  654.5, 647,  682.5, 611,
+            654.5, 719,  654.5, 575,  545.5, 682,
+        ],
+        // the same for the bigger windows of the brownstones
+        'house goes-dark': [
+            1304, 723,  1304, 767,  1404, 776,  1404, 710,  1456, 754,  1440, 754,  1540, 760,  1540, 716,  1698, 748,
+        ],
+        'house lights-up': [
+            1288, 745,  1388, 754,  1388, 710,  1456, 732,  1440, 776,  1540, 738,  1682, 770,  1666, 726,
+        ],
+        // reflections on the water
+        shimmer: [
+            1420, 806,  1500, 828,  1560, 812,  1625, 846,  1690, 818,  1735, 836,  1775, 808,  1830, 852,  1880, 822,
+            1950, 842,  2010, 810,  2075, 830,  2150, 850,  2215, 814,  2290, 838,  2345, 818,  1000, 812,  820, 834,  640, 816,
+        ],
     };
+    // Different lengths and starting points, so no two things fade together.
+    const fade = function (kind, x, y, n) { return fadeAt(kind, x / 24 + '%', y / 9 + '%', n); };
+    const fadeAt = function (kind, left, top, n) {
+        return '<i class="city-fade ' + kind + '" style="left:' + left + ';top:' + top + ';animation-duration:' +
+            (22 + (n * 7) % 19) + 's;animation-delay:-' + (n * 11) % 41 + 's"></i>';
+    };
+    let fadeHtml = '';
+    Object.keys(fades).forEach(function (kind) {
+        for (let n = 0; n < fades[kind].length; n += 2) fadeHtml += fade(kind, fades[kind][n], fades[kind][n + 1], n / 2);
+    });
+    // A slow glow around the landmarks: One World Trade, Chrysler, Empire State, bridge, torch.
+    const glows = ['trade', 'chrysler', 'empire', 'bridge', 'torch'].map(function (name) {
+        return '<i class="city-glow ' + name + '"></i>';
+    }).join('');
 
     const life = document.createElement('div');
     life.className = 'city-life';
     life.setAttribute('aria-hidden', 'true');
     life.innerHTML = '<div class="city-frame">' +
-        goDark.map(patch('goes-dark')).join('') + lightUp.map(patch('lights-up')).join('') +
+        fadeHtml + glows +
         crown('#9fd0ff', '#4f8dff') + crown('#b9f0c6', '#35b56a') + crown('#dcc2ff', '#9a5cf0') +
         '<div class="city-road">' + cab + cab + cab + '</div>' + ferry + '</div>';
     place.appendChild(life);
+
+    // The windows under the photo. Their number depends on the window size, so they're
+    // rebuilt when it changes. About half of them fade, picked by a fixed scatter.
+    const tower = document.querySelector('.tower-windows');
+    if (!tower) return;
+    let size = '';
+    function fillTower() {
+        const cols = Math.ceil(tower.clientWidth / 17), rows = Math.ceil(tower.clientHeight / 17);
+        if (size === cols + 'x' + rows) return;
+        size = cols + 'x' + rows;
+        const kinds = ['goes-dark', 'turns-warm', 'goes-dark', 'goes-dark', 'turns-violet', 'goes-dark', 'turns-warm'];
+        let html = '';
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const n = (c * 37 + r * 71 + c * r * 13) % 101;
+                if (n < 50) html += fadeAt('floor ' + kinds[n % 7], c * 17 + 'px', r * 17 + 'px', n);
+            }
+        }
+        tower.innerHTML = html;
+    }
+    fillTower();
+    let timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(fillTower, 200); });
 });
