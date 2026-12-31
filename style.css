@@ -532,6 +532,53 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
     .covers li:hover img { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--neon), var(--neon-frame); }
 }
 
+/* ---------- Page not found: a blackout ----------
+   Pointing at the link home (or reaching it with Tab) turns the city's lights back on. */
+.blackout {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(2.5rem, 12vh, 7rem) clamp(1.25rem, 8vw, 8rem);
+    overflow: hidden;
+    color: #dbe2f7;
+    background: #04061a;
+}
+.blackout::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('skyline.svg') right bottom / auto min(100%, 45rem) repeat-x, linear-gradient(#050820, #0a1450 50%, #1d3aa6 88%);
+    filter: brightness(0.15) saturate(0.4);
+    transition: filter 900ms ease-out;
+}
+.blackout:has(a:hover)::before, .blackout:has(a:focus-visible)::before { filter: none; }
+.blackout p { max-width: 32rem; margin-top: 1rem; }
+.blackout-home {
+    position: relative;
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.5rem 0 0.5rem 1.75rem;
+    color: inherit;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    transition: color 140ms ease-out;
+}
+.blackout-home::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 0.6rem);
+    left: 0;
+    width: 1rem;
+    height: 1.2rem;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.blackout-home:hover, .blackout-home:focus-visible { color: #86d3ec; }
+
 /* ---------- Smaller screens ---------- */
 /* Ultra-wide windows: stretch the city across rather than repeating it. */
 @media (min-aspect-ratio: 8/3) {
