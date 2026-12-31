@@ -51,6 +51,13 @@
     --neon-wash: rgb(99 226 255 / 0.14);
 }
 
+/* Early evening on the visitor's clock: script.js sets data-sky and the night sky turns to dusk. */
+[data-theme="dark"][data-sky="dusk"] {
+    --sky: linear-gradient(#100d3c, #3f2070 50%, #a83f7c 88%);
+    --horizon: linear-gradient(transparent, #35196a 45%, #8f376f);
+    --haze: radial-gradient(48rem 26rem at 88% -6rem, #7a2f7c, transparent), radial-gradient(44rem 24rem at 0 -10rem, #43207f, transparent);
+}
+
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, figure { margin: 0; }
@@ -335,6 +342,72 @@ body:has(.site-footer)::after {
 .blog-content pre code { padding: 0; background: none; }
 .blog-content blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 4px solid var(--line); }
 .blog-back { margin-top: 3rem; }
+
+/* ---------- Moving parts of the skyline ----------
+   script.js adds these over the drawing. The inner box has the same 2400 x 900 shape as
+   skyline.svg, so positions in it are percentages of the drawing. Only transform and
+   opacity move, which keeps it cheap. */
+.title-screen { position: relative; isolation: isolate; }
+.city-life { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.title-screen > .city-life {
+    z-index: -1;
+    /* Dimmed on the left like the drawing, so the lights stay quiet behind the text. */
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.14) 24%, #000 60%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.14) 24%, #000 60%);
+}
+body:has(.site-footer) { position: relative; }
+body:has(.site-footer) > .city-life { z-index: 1; grid-column: 1 / -1; top: auto; height: 28rem; }
+.city-frame { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 8 / 3; container-type: inline-size; }
+body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
+
+/* Cabs on the bridge. The mask hides them behind the bridge's three stone legs. */
+.city-road {
+    position: absolute;
+    left: 75%;
+    top: 69.9%;
+    width: 25%;
+    height: 1.25%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6% 81.2%, transparent 81.2% 83.5%, #000 83.5% 88%, transparent 88% 90.3%, #000 90.3% 94.8%, transparent 94.8% 97.2%, #000 97.2%);
+    mask-image: linear-gradient(90deg, transparent, #000 6% 81.2%, transparent 81.2% 83.5%, #000 83.5% 88%, transparent 88% 90.3%, #000 90.3% 94.8%, transparent 94.8% 97.2%, #000 97.2%);
+}
+.city-cab { position: absolute; left: 0; bottom: 0; width: 4%; transform: translateX(25cqw); animation: cab 24s linear infinite; }
+.city-cab:nth-child(2) { animation-duration: 31s; animation-delay: -12s; }
+.city-cab:nth-child(3) { animation-duration: 43s; animation-delay: -30s; }
+@keyframes cab { 0% { transform: translateX(25cqw); } 55%, 100% { transform: translateX(-2cqw); } }
+
+.city-ferry { position: absolute; left: 0; top: 89.6%; width: 5.6%; animation: ferry 120s linear -30s infinite; }
+@keyframes ferry {
+    0% { transform: translateX(100cqw); opacity: 1; }
+    65% { opacity: 1; }
+    80%, 100% { transform: translateX(28cqw); opacity: 0; }
+}
+
+/* On the home page the ferry fades out before it reaches the links at the bottom left. */
+.title-screen .city-ferry { animation-name: ferry-home; animation-duration: 75s; }
+@keyframes ferry-home {
+    0% { transform: translateX(100cqw); opacity: 1; }
+    65% { opacity: 1; }
+    85%, 100% { transform: translateX(calc(100cqw - 100vw + 37rem)); opacity: 0; }
+}
+
+/* Windows going dark or lighting up: a small patch over one window of the drawing. */
+.city-window { position: absolute; width: 0.22%; height: 0.72%; background: #ffd58a; opacity: 0; animation: window 17s step-end infinite; }
+.city-window.goes-dark { width: 0.26%; height: 0.85%; background: #131850; }
+@keyframes window { 0% { opacity: 0; } 40% { opacity: 1; } 85% { opacity: 0; } }
+
+/* The top of the Empire State Building fades through other colors. */
+.city-crown { position: absolute; left: 72.25%; top: 33.55%; width: 2.35%; opacity: 0; animation: crown 48s ease-in-out infinite; }
+.city-crown:nth-of-type(2) { animation-delay: 12s; }
+.city-crown:nth-of-type(3) { animation-delay: 24s; }
+@keyframes crown { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 31%, 100% { opacity: 0; } }
+
+@media (min-aspect-ratio: 8/3) { .title-screen .city-frame { width: 100%; height: auto; } }
+@media (max-width: 720px) {
+    .title-screen > .city-life { top: auto; height: 26rem; -webkit-mask-image: none; mask-image: none; }
+    .title-screen .city-ferry { animation-name: ferry; animation-duration: 120s; }
+}
+@media (prefers-reduced-motion: reduce) { .city-life { display: none; } }
 
 /* ---------- Side menu ---------- */
 /* Wide enough for a side menu: it sits left of the content and stays put while you scroll. */
