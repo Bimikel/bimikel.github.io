@@ -214,8 +214,6 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 .covers li { width: min-content; }
 .covers img { width: auto; max-width: none; height: 18rem; }
 .covers p { margin-top: 0.625rem; line-height: 1.4; }
-.music-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1.25rem; }
-.music-grid iframe { display: block; border: 0; }
 
 /* Resume */
 .resume-section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem 3rem; }
@@ -266,7 +264,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     .navis { gap: 0; }
     .navis a { padding: 0.625rem 0.5rem; font-size: 0.9375rem; }
 
-    .courses-columns, .music-grid { grid-template-columns: minmax(0, 1fr); }
+    .courses-columns { grid-template-columns: minmax(0, 1fr); }
     .resume-section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 
     .covers { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1.5rem 1rem; }
