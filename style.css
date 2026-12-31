@@ -12,7 +12,7 @@
     font-display: swap;
 }
 
-/* Colours: a river city at night, and the same city at dusk for light mode */
+/* Colours: New York at night, and at dusk for light mode */
 :root {
     color-scheme: light;
     --night: #070b2a;
@@ -128,7 +128,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 }
 .title-intro p { max-width: 38rem; margin-top: 1rem; }
 
-/* The photo is the LED screen on a tower that stands at the water's edge. */
+/* The photo is a Times Square billboard on a tower at the water's edge. */
 .title-photo {
     display: flex;
     flex-direction: column;
