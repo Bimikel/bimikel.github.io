@@ -1,19 +1,13 @@
-/* Fonts (self-hosted, Latin characters only; licences in fonts/) */
+/* Font (self-hosted, Latin characters only; licence in fonts/) */
 @font-face {
-    font-family: 'Dela Gothic One';
-    src: url('fonts/dela-gothic-one.woff2') format('woff2');
+    font-family: 'Geist';
+    src: url('fonts/geist-400.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
 }
 @font-face {
-    font-family: 'Zen Kaku Gothic New';
-    src: url('fonts/zen-kaku-400.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Zen Kaku Gothic New';
-    src: url('fonts/zen-kaku-700.woff2') format('woff2');
+    font-family: 'Geist';
+    src: url('fonts/geist-700.woff2') format('woff2');
     font-weight: 700;
     font-display: swap;
 }
@@ -33,8 +27,6 @@
     --link: var(--frost);
     --line: var(--ice);
     --title-bg: var(--frost);   /* home page */
-    --display: 'Dela Gothic One', 'Arial Black', sans-serif;
-    --body: 'Zen Kaku Gothic New', 'Helvetica Neue', Arial, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -53,7 +45,7 @@ body, h1, h2, h3, p, ul, figure { margin: 0; }
 ul { padding: 0; }
 
 body {
-    font-family: var(--body);
+    font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--text);
@@ -68,8 +60,8 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 h1, h2 {
-    font-family: var(--display);
-    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     line-height: 1.15;
     text-wrap: balance;
 }
@@ -141,7 +133,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 }
 .menu-link:focus-visible { outline-width: 2px; outline-offset: -2px; }
 .menu-name {
-    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
     font-size: 2.75rem;
     line-height: 1.1;
 }
