@@ -12,31 +12,43 @@
     font-display: swap;
 }
 
-/* Colours */
+/* Colours: a river city at night, and the same city at dusk for light mode */
 :root {
     color-scheme: light;
-    --frost: #2f43b5;
-    --snow: #f3f6fc;
-    --ice: #cbd7f5;
-    --midnight: #151b45;
-    --yellow: #f5c52c;      /* cursor and current page only */
+    --night: #070b2a;
+    --cyan: #63e2ff;
+    --gold: #ffc04a;        /* cursor and current page only */
+    --mist: #f3f0ff;
 
-    --bg: var(--snow);
-    --text: var(--midnight);
-    --text-soft: #4a5180;
-    --link: var(--frost);
-    --line: var(--ice);
-    --title-bg: var(--frost);   /* home page */
+    --bg: var(--mist);
+    --text: #17123f;
+    --text-soft: #575084;
+    --link: #3a2fc4;
+    --line: #d9d2f5;
+    --sky: linear-gradient(#1c1658, #5b2a8c 50%, #d4508f 88%);
+    --horizon: linear-gradient(transparent, #c3a5ee 45%, #e58bb4);
+    --haze: radial-gradient(48rem 26rem at 88% -6rem, #f7bfdc, transparent), radial-gradient(44rem 24rem at 0 -10rem, #cfc4ff, transparent);
+    /* Neon: how lit-up text and frames look */
+    --neon: #3a2fc4;
+    --neon-text: #3a2fc4;
+    --neon-frame: 0 0 1.5rem rgb(123 72 214 / 0.45);
+    --neon-wash: rgb(123 72 214 / 0.13);
 }
 
 [data-theme="dark"] {
     color-scheme: dark;
-    --bg: var(--midnight);
-    --text: var(--snow);
-    --text-soft: #b3bce6;
-    --link: #afc0ff;
-    --line: #38427f;
-    --title-bg: var(--midnight);
+    --bg: var(--night);
+    --text: #cdd6f2;        /* soft, not white: easier on the eyes at night */
+    --text-soft: #97a3d6;
+    --link: #7cc4de;
+    --line: #232c6b;
+    --sky: linear-gradient(#050820, #0a1450 50%, #1d3aa6 88%);
+    --horizon: linear-gradient(transparent, #0c1a5e);
+    --haze: radial-gradient(48rem 26rem at 88% -6rem, #2145c4, transparent), radial-gradient(44rem 24rem at 0 -10rem, #5a1f86, transparent);
+    --neon: #5cb8d6;
+    --neon-text: #86d3ec;
+    --neon-frame: 0 0 1.25rem rgb(99 226 255 / 0.25);
+    --neon-wash: rgb(99 226 255 / 0.14);
 }
 
 /* Base */
@@ -93,11 +105,17 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 /* ---------- Home: title screen ---------- */
 .title-screen {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 36vw;
+    grid-template-columns: minmax(0, 1fr) 29vw;
+    padding-right: 9vw;     /* leaves the bridge in view */
     min-height: 100vh;
     min-height: 100svh;
-    color: var(--snow);
-    background: var(--title-bg);
+    color: #dbe2f7;
+    /* Darker on the left so the text stays easy to read over the city. The skyline is
+       always as tall as the page, so its waterline sits 88% of the way down. */
+    background:
+        linear-gradient(90deg, rgb(7 11 42 / 0.86) 24%, rgb(7 11 42 / 0) 60%),
+        url('skyline.svg') right bottom / auto 100% repeat-x,
+        var(--sky);
 }
 .title-screen a { color: inherit; }
 
@@ -110,20 +128,40 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 }
 .title-intro p { max-width: 38rem; margin-top: 1rem; }
 
-.title-photo { position: relative; }
+/* The photo is the LED screen on a tower that stands at the water's edge. */
+.title-photo {
+    display: flex;
+    flex-direction: column;
+    margin: 9vh 0 12vh;
+    border: 1px solid #3f5fe0;
+    border-bottom: 0;
+    background: #0a1140;
+    box-shadow: 0 0 5rem rgb(63 134 255 / 0.45);
+}
 .title-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    width: calc(100% - 1.25rem);
+    height: 62vh;
+    margin: 0.625rem;
     object-fit: cover;
     object-position: 50% 35%;
+    outline: 2px solid var(--cyan);
+    box-shadow: 0 0 1.75rem rgb(99 226 255 / 0.55);
+}
+/* Floors below the screen */
+.title-photo::after {
+    content: '';
+    flex: 1;
+    margin: 0.5rem 0.75rem 0;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 14px, #0a1140 14px 20px),
+        repeating-linear-gradient(#7fd4ff 0 5px, transparent 5px 15px);
+    opacity: 0.75;
 }
 
 .menu { position: relative; padding-left: 2.5rem; list-style: none; }
 .menu-link {
     display: grid;
-    grid-template-columns: 19rem minmax(0, 1fr);
+    grid-template-columns: 17rem minmax(0, 1fr);
     align-items: center;
     gap: 1.5rem;
     min-height: clamp(4rem, 9.5vh, 5.25rem);
@@ -137,8 +175,18 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     letter-spacing: -0.03em;
     font-size: 2.75rem;
     line-height: 1.1;
+    transition: color 140ms ease-out;
 }
-.menu-preview { max-width: 24rem; line-height: 1.5; }
+/* The selected option takes on the color of the neon. */
+.is-current .menu-name { color: #86d3ec; }
+.menu-preview {
+    justify-self: start;
+    max-width: 24rem;
+    padding: 0.25rem 0.875rem;
+    line-height: 1.4;
+    background: rgb(7 11 42 / 0.9);
+    border-left: 3px solid var(--cyan);
+}
 .menu-covers { display: flex; gap: 0.5rem; }
 .menu-covers img { width: auto; height: 4rem; }
 
@@ -149,7 +197,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     width: 1.25rem;
     height: 1.5rem;
     margin-top: -0.75rem;
-    background: var(--yellow);
+    background: var(--gold);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     opacity: 0;
     pointer-events: none;
@@ -184,20 +232,57 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 
 .navtop-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; }
 .navtop .theme-toggle { margin-right: -11px; }   /* line the circle up with the page edge */
-.navis { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-left: -0.625rem; list-style: none; }
+.navis { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-left: 0; list-style: none; }
 .navis a {
+    position: relative;
     display: block;
     padding: 0.5rem 0.625rem;
     color: inherit;
     text-decoration: none;
+    transition: color 140ms ease-out;
 }
-.navis a:hover { text-decoration: underline; }
-.navis a.active { color: var(--midnight); background: var(--yellow); font-weight: 700; }
+.navis a.active { color: var(--neon-text); font-weight: 700; }
+
+/* The gold cursor marks the page you're on, and moves to whatever you point at. */
+.navis a::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 0.5rem);
+    left: -0.5rem;
+    width: 0.8rem;
+    height: 1rem;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.navis a.active::before { opacity: 1; transform: none; }
 
 .site-header { padding-block: clamp(2rem, 6vw, 4rem) clamp(2rem, 5vw, 3rem); }
 .site-header p { max-width: 38rem; margin-top: 0.75rem; color: var(--text-soft); }
 
-.site-footer { margin-top: 5rem; padding-block: 1.5rem 2.5rem; color: var(--text-soft); font-size: 0.9375rem; }
+.site-footer { margin-top: 4rem; padding-block: 1.5rem 0; color: var(--text-soft); font-size: 0.9375rem; }
+
+/* City light in the sky behind the page title */
+body:has(.navtop) { background: var(--haze) no-repeat, var(--bg); }
+
+/* The riverfront at the bottom of every inner page. The landmarks appear once, on the right;
+   on windows wider than the drawing, plain buildings fill the space to their left. */
+body:has(.site-footer) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body:has(.site-footer)::after {
+    content: '';
+    flex: none;
+    height: 28rem;
+    margin-top: auto;
+    padding-right: min(80rem, 100%);     /* the drawing is 80rem wide */
+    background:
+        url('skyline.svg') right bottom / auto 30rem no-repeat border-box,
+        url('skyline-more.svg') right bottom / auto 30rem repeat-x content-box,
+        var(--horizon) border-box;
+    -webkit-mask-image: linear-gradient(transparent, #000 2.25rem);
+    mask-image: linear-gradient(transparent, #000 2.25rem);
+}
 
 /* Courses */
 .courses-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
@@ -211,8 +296,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     color: inherit;
     text-decoration: none;
 }
-.course-item:hover .course-name { color: var(--link); text-decoration: underline; }
-.course-code { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.course-code { color: var(--neon); font-variant-numeric: tabular-nums; }
 .course-name { font-weight: 700; }
 
 /* Favorites */
@@ -233,13 +317,13 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 .entry li + li { margin-top: 0.375rem; }
 .skills { margin: 0; }
 .skills dt { font-weight: 700; }
-.skills dd { margin: 0 0 0.875rem; }
+.skills dd { margin: 0; }
+.skill + .skill { margin-top: 1.25rem; }
 
 /* Blog */
 .blog-post, .blog-content { max-width: 40rem; }
 .blog-post + .blog-post { margin-top: 2.5rem; }
 .blog-title a { color: inherit; text-decoration: none; }
-.blog-title a:hover { color: var(--link); text-decoration: underline; }
 .blog-meta { color: var(--text-soft); }
 .blog-excerpt { margin-top: 0.5rem; }
 .blog-content { font-size: 1.125rem; line-height: 1.75; }
@@ -252,9 +336,115 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 .blog-content blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 4px solid var(--line); }
 .blog-back { margin-top: 3rem; }
 
+/* ---------- Side menu ---------- */
+/* Wide enough for a side menu: it sits left of the content and stays put while you scroll. */
+@media (min-width: 1100px) {
+    body:has(.navtop) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 68rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto auto;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+    body:has(.navtop) > * { grid-column: 3; }
+    body:has(.navtop)::after { grid-column: 1 / -1; }
+    body > .page { width: auto; margin-inline: 0; padding-inline: 3.5rem 1.25rem; }
+
+    body > .navtop {
+        position: sticky;
+        top: 0;
+        z-index: 1;     /* above the skyline */
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: start;
+        padding: 2.5rem 0 1.5rem 2.5rem;
+    }
+    .navtop-inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 0; }
+    .navis { flex-direction: column; gap: 0; margin-left: 0; }
+    .navis a { padding: 0.5rem 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .navis a::before { left: -1.625rem; }
+    .navtop .theme-toggle { margin: 0 0 0 -11px; }
+    body > .site-header { padding-top: 2.25rem; }
+    .shelf .covers img { height: 17rem; }
+
+    .navis a:focus-visible { color: var(--neon-text); }
+    .navis:has(a:focus-visible) a::before { opacity: 0; }
+    .navis:has(a:focus-visible) a:focus-visible::before { opacity: 1; transform: none; }
+}
+@media (min-width: 1100px) and (hover: hover) {
+    .navis a:hover { color: var(--neon-text); }
+    .navis:has(a:hover) a::before { opacity: 0; transform: translateX(-0.5rem); }
+    .navis:has(a:hover) a:hover::before { opacity: 1; transform: none; }
+}
+
+/* ---------- Highlight ----------
+   Like the home page menu: whatever you point at (or reach with Tab) lights up and gets
+   the gold cursor, and so does the heading of the section it's in. */
+.course-item, .entry, .skill, .blog-post { position: relative; isolation: isolate; }
+
+.course-item::before, .entry::before, .skill::before, .blog-post::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -0.75rem;
+    background: linear-gradient(90deg, var(--neon-wash), transparent);
+    border-left: 3px solid var(--neon);
+    opacity: 0;
+    transition: opacity 140ms ease-out;
+}
+.entry::before, .blog-post::before { inset-block: -0.75rem; }
+.skill::before { inset-block: -0.5rem; }
+
+.course-item::after, .entry::after, .skill::after, .blog-post::after {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: -2.25rem;
+    width: 0.9rem;
+    height: 1.1rem;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.course-item::after { top: calc(50% - 0.55rem); }
+.blog-post::after { top: 0.4rem; }
+
+.course-name, .entry h3, .skill dt, .blog-title a, .covers p,
+.courses-columns h2, .shelf h2, .resume-section h2 { transition: color 140ms ease-out; }
+.covers img { transition: box-shadow 140ms ease-out; }
+
+.course-item:focus-visible .course-name, .blog-title a:focus-visible { color: var(--neon-text); }
+.course-item:focus-visible::before, .blog-post:focus-within::before,
+.course-item:focus-visible::after, .blog-post:focus-within::after { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+    .course-item:hover .course-name,
+    .entry:hover h3,
+    .skill:hover dt,
+    .blog-post:hover .blog-title a,
+    .covers li:hover p,
+    .courses-columns section:hover h2,
+    .shelf:hover h2,
+    .resume-section:hover h2 { color: var(--neon-text); }
+
+    .course-item:hover::before, .entry:hover::before, .skill:hover::before, .blog-post:hover::before,
+    .course-item:hover::after, .entry:hover::after, .skill:hover::after, .blog-post:hover::after { opacity: 1; transform: none; }
+
+    /* Covers light up like the screen on the home page. */
+    .covers li:hover img { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--neon), var(--neon-frame); }
+}
+
 /* ---------- Smaller screens ---------- */
+/* Ultra-wide windows: stretch the city across rather than repeating it. */
+@media (min-aspect-ratio: 8/3) {
+    .title-screen { background-size: auto, 100% auto, auto; }
+}
+
 @media (max-width: 1160px) {
-    .title-screen { grid-template-columns: minmax(0, 1fr) 28vw; }
+    .title-screen { grid-template-columns: minmax(0, 1fr) 25vw; padding-right: 3vw; }
+    .menu-link { grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem; }
 }
 
 @media (max-width: 999px) {
@@ -262,16 +452,28 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     .menu-name { font-size: 2.25rem; }
 }
 
+/* Not enough margin beside the page for the cursor; the highlight still shows. */
+@media (max-width: 1099px) {
+    .course-item::after, .entry::after, .skill::after, .blog-post::after { content: none; }
+}
+
 @media (max-width: 720px) {
-    .title-screen { grid-template-columns: 1fr; }
-    .title-photo { grid-row: 1; height: 44svh; min-height: 17rem; }
-    .title-photo img { object-position: 50% 42%; }
+    /* The city moves below the links, clear of the text. */
+    .title-screen {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 0 19rem;
+        background: url('skyline.svg') right bottom / auto 26rem repeat-x, var(--sky);
+    }
+    .title-photo { grid-row: 1; margin: 1.25rem 1.25rem 0; border: 0; background: none; }
+    .title-photo img { width: 100%; height: 44svh; min-height: 17rem; margin: 0; object-position: 50% 42%; }
+    .title-photo::after { content: none; }
     .menu { padding-left: 2rem; }
     .title-foot { column-gap: 1rem; }
     .title-foot .theme-toggle { margin-inline: -11px; }
 
-    .navis { gap: 0; }
+    .navis { gap: 0 0.375rem; }
     .navis a { padding: 0.625rem 0.5rem; font-size: 0.9375rem; }
+    .navis a::before { left: -0.4rem; width: 0.65rem; height: 0.85rem; top: calc(50% - 0.425rem); }
 
     .courses-columns { grid-template-columns: minmax(0, 1fr); }
     .resume-section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
