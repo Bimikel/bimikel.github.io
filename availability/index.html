@@ -7,23 +7,20 @@
 <link rel="icon" type="image/jpeg" href="../jackfrostcomp.jpg">
 <link rel="stylesheet" href="../style.css">
 <script src="../script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f7f5; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66;
-    --line: #e6e5e0; --line-strong: #d3d2cc; --sel: #2f6fed; --sel-soft: #d9e5fd;
-    --today: #fff6e0;
+    --bg: #f3f6fc; --panel: #fff; --ink: #151b45; --muted: #4a5180;
+    --line: #dfe6f8; --line-strong: #b4c2ea; --sel: #2f43b5; --sel-soft: #cbd7f5;
+    --today: #fdf0c4;
   }
-  [data-theme="dark"] { --bg:#1a1a1a; --panel:#242424; --ink:#ecebe6; --muted:#9a9993;
-    --line:#333; --line-strong:#404040; --sel:#5b8ef5; --sel-soft:#24375c; --today:#2b2618; }
+  [data-theme="dark"] { --bg:#151b45; --panel:#1d2557; --ink:#f3f6fc; --muted:#b3bce6;
+    --line:#323c78; --line-strong:#4d589c; --sel:#8fa5ff; --sel-soft:#3a48a0; --today:#4a4640; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); }
-  .wrap { font-family: Inter, system-ui, sans-serif; font-size:14px; line-height:1.4; }
+  .wrap { font-size:14px; line-height:1.4; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; }
   @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
-  .wrap h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+  .wrap h1 { font-size: 28px; margin: 0 0 6px; color: var(--ink); }
   .wrap .sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; line-height: 1.4; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
   .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
@@ -32,7 +29,7 @@
     border-radius: 8px; padding: 6px 10px; cursor: pointer; }
   .wrap button:hover, .wrap select:hover { border-color: var(--muted); }
   .wrap button.primary { background: var(--sel); border-color: var(--sel); color:#fff; font-weight:600; }
-  [data-theme="dark"] .wrap button.primary { background:#2f6fed; border-color:#2f6fed; } /* white text 4.55:1 (was 3.2:1) */
+  [data-theme="dark"] .wrap button.primary { background:#2f43b5; border-color:#8fa5ff; }
   label.opt { display:flex; align-items:center; gap:6px; color:var(--muted); }
   .spacer { flex:1; }
 
@@ -62,23 +59,21 @@
 </style>
 </head>
 <body>
-<div class="rowtop">
-    <nav class="navtop" aria-label="Main">
-        <div class="navtop-inner">
-            <ul class="navis">
-                <li class="navi"><a href="../">Home</a></li>
-                <li class="navi"><a href="../resume">Resume</a></li>
-                <li class="navi"><a href="../courses">Courses</a></li>
-                <li class="navi"><a href="../favorites">Favorites</a></li>
-                <li class="navi"><a href="../blog">Blog</a></li>
-                <li class="navi"><a href="/availability/">Availability</a></li>
-            </ul>
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                <span class="theme-toggle-slider"></span>
-            </button>
-        </div>
-    </nav>
-</div>
+<nav class="navtop page" aria-label="Main">
+    <div class="navtop-inner">
+        <ul class="navis">
+            <li><a href="../">Home</a></li>
+            <li><a href="../resume">Resume</a></li>
+            <li><a href="../courses">Courses</a></li>
+            <li><a href="../favorites">Favorites</a></li>
+            <li><a href="../blog">Blog</a></li>
+            <li><a href="../availability">Availability</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <span class="theme-toggle-slider"></span>
+        </button>
+    </div>
+</nav>
 <main class="wrap">
   <div>
     <h1>Availability Picker</h1>

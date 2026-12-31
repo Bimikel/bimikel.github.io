@@ -4,87 +4,69 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Michael Zuo</title>
+        <meta name="description" content="Michael Zuo is a master's student in computer science at Georgia Tech, specializing in machine learning.">
         <link rel="icon" type="image/jpeg" href="jackfrostcomp.jpg">
         <link rel="stylesheet" href="style.css">
         <script src="script.js"></script>
     </head>
     <body>
-        <div class="rowtop">
-            <nav class="navtop" aria-label="Main">
-                <div class="navtop-inner">
-                    <ul class="navis">
-                        <li class="navi"><a href="/">Home</a></li>
-                        <li class="navi"><a href="resume">Resume</a></li>
-                        <!-- <li class="navi"><a href="#projects">Projects</a></li> -->
-                        <li class="navi"><a href="courses">Courses</a></li>
-                        <li class="navi"><a href="favorites">Favorites</a></li>
-                        <li class="navi"><a href="blog">Blog</a></li>
-                        <li class="navi"><a href="/availability/">Availability</a></li>
+        <div class="title-screen">
+            <main class="title-main">
+                <div class="title-intro">
+                    <h1>Michael Zuo</h1>
+                    <p>I'm a master's student in computer science at Georgia Tech, specializing in machine learning. I also earned my B.S. degrees in computer science and mathematics there. I like working on systems, artificial intelligence and theoretical CS.</p>
+                </div>
+
+                <!-- Title-screen menu: script.js moves the yellow cursor to the selected option. -->
+                <nav aria-label="Main">
+                    <ul class="menu" id="menu">
+                        <li class="is-current">
+                            <a class="menu-link" href="resume">
+                                <span class="menu-name">Resume</span>
+                                <span class="menu-preview">Software engineering intern at Meta and Amazon. Head Algorithms TA at Georgia Tech.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="courses">
+                                <span class="menu-name">Courses</span>
+                                <span class="menu-preview">Computer science and mathematics, from algorithms to stochastic processes.</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="favorites">
+                                <span class="menu-name">Favorites</span>
+                                <span class="menu-preview menu-covers"><img src="favorites/hollowknight.jpeg" alt="" width="300" height="400"><img src="favorites/13sentinels.jpg" alt="" width="300" height="400"><img src="favorites/acrossspiderverse.jpg" alt="" width="263" height="400"><img src="favorites/psycho_pass.png" alt="" width="266" height="375"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="blog">
+                                <span class="menu-name">Blog</span>
+                                <span class="menu-preview">Latest post: Switching from Windows to Ubuntu Linux</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="availability">
+                                <span class="menu-name">Availability</span>
+                                <span class="menu-preview">Mark when you're free, then copy the times to share.</span>
+                            </a>
+                        </li>
                     </ul>
+                </nav>
+
+                <div class="title-foot">
+                    <a href="mailto:mikeyzuo2399@gmail.com">Email</a>
+                    <a href="https://github.com/Bimikel" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/mikey-zuo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                         <span class="theme-toggle-slider"></span>
                     </button>
+                    <!-- Filled in by script.js; stays hidden if the counter is off or unreachable. -->
+                    <p class="visit-count" id="visitCount" hidden></p>
                 </div>
-            </nav>
+            </main>
+            <div class="title-photo">
+                <img src="michaelzuo.jpeg" alt="Michael Zuo" width="600" height="800">
+            </div>
         </div>
-        <main>
-
-        <!-- Home Section -->
-        <section id="home" class="home-section">
-            <header class="site-header">
-                <div class="site-header-inner">
-                    <h1 class="site-title">Michael Zuo</h1>
-                </div>
-            </header>
-        
-            <section class="container">
-                <div class="index image">
-                    <img src="michaelzuo.jpeg" alt="Picture of Michael Zuo" class="rectangleimage" width="600" height="800">
-                </div>
-                <section class="index right">
-                    <div class="topbox">
-                        <p>Hello! I am a current master's student in Computer Science at the Georgia Institute of Technology, specializing in Machine Learning. I previously earned my B.S. degrees in Computer Science and Mathematics at Georgia Tech.</p>
-                    </div>
-                </section>
-            </section>
-            
-            <div class="bottombox">
-                <p>
-                    I'm a detail-oriented problem solver that enjoys solving algorithmic challenges.
-                    I like working on systems, artificial intelligence, theoretical CS, and turning ideas into reliable and scalable software.
-                </p>
-            </div>
-            <div class="bottombox2">
-                <h2 id="contactinfo">
-                    Contact Info
-                </h2>
-                <p>Feel free to reach out!</p>
-                <div class="contact-icons">
-                    <a href="mailto:mikeyzuo2399@gmail.com" class="contact-icon" title="Email">
-                        <img src="icons/email.png" alt="Email" />
-                    </a>
-                    <a href="https://github.com/Bimikel" class="contact-icon" title="GitHub" target="_blank" rel="noopener noreferrer">
-                        <img src="icons/github.png" alt="GitHub" />
-                    </a>
-                    <a href="https://www.linkedin.com/in/mikey-zuo/" class="contact-icon" title="LinkedIn" target="_blank" rel="noopener noreferrer">
-                        <img src="icons/linkedin.png" alt="LinkedIn" />
-                    </a>
-                </div>
-            </div>
-
-            <!-- Filled in by script.js; the whole box stays hidden if the counter is off or unreachable. -->
-            <div class="bottombox2 visit-box" id="visitBox" hidden>
-                <p class="visit-count" id="visitCount"></p>
-            </div>
-        </section>
-
-
-        <!-- Footer -->
-        </main>
-        <footer id="copyright">
-            <p id="copyright2">© 2026 Michael Zuo. All rights reserved.</p>
-        </footer>
-
-
-    </body> 
+    </body>
 </html>

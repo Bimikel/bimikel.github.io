@@ -9,43 +9,145 @@
         <script src="../script.js"></script>
     </head>
     <body>
-        <div class="rowtop">
-            <nav class="navtop" aria-label="Main">
-                <div class="navtop-inner">
-                    <ul class="navis">
-                        <li class="navi"><a href="../">Home</a></li>
-                        <li class="navi"><a href="/resume">Resume</a></li>
-                        <!-- <li class="navi"><a href="../index.html#projects">Projects</a></li> -->
-                        <li class="navi"><a href="../courses">Courses</a></li>
-                        <li class="navi"><a href="../favorites">Favorites</a></li>
-                        <li class="navi"><a href="../blog">Blog</a></li>
-                        <li class="navi"><a href="/availability/">Availability</a></li>
-                    </ul>
-                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <span class="theme-toggle-slider"></span>
-                    </button>
-                </div>
-            </nav>
-        </div>
-        <main>
-
-        <header class="site-header">
-            <div class="site-header-inner">
-                <h1 class="site-title">Michael's Resume</h1>
+        <nav class="navtop page" aria-label="Main">
+            <div class="navtop-inner">
+                <ul class="navis">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../resume">Resume</a></li>
+                    <li><a href="../courses">Courses</a></li>
+                    <li><a href="../favorites">Favorites</a></li>
+                    <li><a href="../blog">Blog</a></li>
+                    <li><a href="../availability">Availability</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-slider"></span>
+                </button>
             </div>
+        </nav>
+
+        <header class="site-header page">
+            <h1>Resume</h1>
+            <p><a href="Michael_Zuo_Resume.pdf">Open the PDF version</a></p>
         </header>
 
-        <section class="resume-section">
-            <div class="resume">
-                <iframe title="Michael Zuo resume (PDF)" src="Michael_Zuo_Resume.pdf" width="100%" height="600"></iframe>
-            </div>
-        </section>
+        <main class="page">
+            <section class="resume-section">
+                <h2>Experience</h2>
+                <div>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Meta</h3>
+                            <p class="entry-date">May 2026 – Aug. 2026</p>
+                        </div>
+                        <p class="entry-role">Software Engineering Intern, Menlo Park, CA</p>
+                        <ul>
+                            <li>Developed a decision-tree analysis engine in Python, C++, and PHP that automatically identifies obsolete deployment safeguard candidates, enabling large-scale cleanup across Meta's codebase used by 10K+ engineers</li>
+                            <li>Built an end-to-end AI-assisted cleanup pipeline that automates safeguard candidate discovery, security validation, and reviewer-ready code changes, saving 100s of hours of manual investigation and cleanup</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>College of Computing at Georgia Tech</h3>
+                            <p class="entry-date">Jan. 2025 – Present</p>
+                        </div>
+                        <p class="entry-role">Head Algorithms Teaching Assistant, Atlanta, GA</p>
+                        <ul>
+                            <li>Design and publish algorithms assignments and solutions for 300+ students, aligning with course learning goals and strengthening understanding of graph theory, dynamic programming, and time complexity analysis</li>
+                            <li>Responded to 500+ student questions across EdStem, emails, and office hours with quick turnaround, improving clarity and accessibility of course support</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Emory School of Medicine</h3>
+                            <p class="entry-date">Sep. 2025 – Dec. 2025</p>
+                        </div>
+                        <p class="entry-role">Software Engineering Intern, Atlanta, GA</p>
+                        <ul>
+                            <li>Developed an offline-capable data collection system using IndexedDB to enable healthcare staff to record patient data in rural Georgia without reliable internet</li>
+                            <li>Implemented a client-server architecture with RSA-AES encryption to ensure end-to-end HIPAA compliance, securing sensitive health records during offline storage and synchronized transmission</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Amazon</h3>
+                            <p class="entry-date">May 2025 – Aug. 2025</p>
+                        </div>
+                        <p class="entry-role">Software Development Engineer Intern, Bellevue, WA</p>
+                        <ul>
+                            <li>Cut business onboarding time by 90% (20 to 2 business days) by building a CI/CD-driven workflow automation system with a self-service form in Java and TypeScript</li>
+                            <li>Automated deployment and integration pipelines with AWS Lambda and DynamoDB, replacing manual email processes with API-based verification</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
+            <section class="resume-section">
+                <h2>Education</h2>
+                <div>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Georgia Institute of Technology</h3>
+                            <p class="entry-date">Atlanta, GA</p>
+                        </div>
+                        <ul>
+                            <li>M.S. in Computer Science, GPA 4.0/4.0, May 2027</li>
+                            <li>B.S. in Computer Science and B.S. in Mathematics, GPA 4.0/4.0, May 2026</li>
+                            <li>Relevant coursework: Honors Algorithms, Data Structures, Systems &amp; Networks, Database Systems, Computer Networking, Computer Architecture, Artificial Intelligence, Machine Learning, Deep Learning (grad)</li>
+                            <li>Awards: Y Combinator Startup School 2026, AIME 4x Qualifier, USA Physics Olympiad Semifinalist</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="resume-section">
+                <h2>Projects</h2>
+                <div>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Crucible</h3>
+                            <p class="entry-date">Jul. 2026</p>
+                        </div>
+                        <p class="entry-role">Finalist, AGI House AutoResearch Hackathon. Python, Docker</p>
+                        <ul>
+                            <li>Built a secretless credential proxy and deny-all egress allowlist so agents run untrusted model-generated code with no secrets in the container, with every allow/block decision audited</li>
+                            <li>Shipped a Best-of-N runner that scores up to 100 parallel agents on held-out cases in fresh sandboxes, exposing reward hacking as an in-sandbox vs. held-out score gap</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Poker Strategy Evaluation Engine</h3>
+                            <p class="entry-date">Jan. 2026 – Mar. 2026</p>
+                        </div>
+                        <p class="entry-role">Python, FastAPI</p>
+                        <ul>
+                            <li>Built a backend system to evaluate poker hands against over 1000 simulated opponent ranges per request with sub-200ms response times, exposed with a schema-validated FastAPI service</li>
+                            <li>Designed a reproducible decision pipeline that computes hand strength and recommendations, validated through unit tests and structured logging to support debuggable analysis</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="resume-section">
+                <h2>Skills</h2>
+                <div>
+                    <dl class="skills">
+                        <dt>Languages</dt>
+                        <dd>Python, Java, C++, C, JavaScript, TypeScript, PHP, SQL, HTML/CSS, XML</dd>
+                        <dt>Frameworks</dt>
+                        <dd>React, Next.js, Node.js, GraphQL, Django, Flask, REST APIs, Nginx</dd>
+                        <dt>Databases</dt>
+                        <dd>MySQL, PostgreSQL, MongoDB, Firebase</dd>
+                        <dt>Cloud and tools</dt>
+                        <dd>AWS (Lambda, DynamoDB, CDK, CloudWatch), Docker, Linux, Git/GitHub, CI/CD</dd>
+                        <dt>AI and ML</dt>
+                        <dd>PyTorch, NumPy, Pandas, LLM APIs (Anthropic, OpenAI), agentic dev tooling (Claude Code, Cursor)</dd>
+                    </dl>
+                </div>
+            </section>
         </main>
-        <footer id="copyright">
-            <p id="copyright2">© 2026 Michael Zuo. All rights reserved.</p>
-        </footer>
 
+        <footer class="site-footer page">
+            <p id="copyright2">© 2026 Michael Zuo</p>
+        </footer>
     </body>
 </html>
-

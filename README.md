@@ -1,6 +1,6 @@
 # Personal Site
 
-Static personal website. Includes light/dark theme toggle, resume embed, courses, favorites, a blog, an availability picker, and contact links.
+Static personal website. Includes light/dark theme toggle, resume page, courses, favorites, a blog, an availability picker, and contact links.
 
 ## Live Site
 

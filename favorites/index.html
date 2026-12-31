@@ -1,202 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael Zuo's Favorites</title>
-    <link rel="icon" type="image/jpeg" href="../jackfrostcomp.jpg">
-    <link rel="stylesheet" href="../style.css">
-    <script src="../script.js"></script>
-</head>
-
-<body>
-    <div class="rowtop">
-        <nav class="navtop" aria-label="Main">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Michael Zuo's Favorites</title>
+        <link rel="icon" type="image/jpeg" href="../jackfrostcomp.jpg">
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js"></script>
+    </head>
+    <body>
+        <nav class="navtop page" aria-label="Main">
             <div class="navtop-inner">
                 <ul class="navis">
-                    <li class="navi"><a href="../">Home</a></li>
-                    <li class="navi"><a href="../resume">Resume</a></li>
-                    <!-- <li class="navi"><a href="../index.html#projects">Projects</a></li> -->
-                    <li class="navi"><a href="../courses">Courses</a></li>
-                    <li class="navi"><a href="/favorites">Favorites</a></li>
-                    <li class="navi"><a href="../blog">Blog</a></li>
-                    <li class="navi"><a href="/availability/">Availability</a></li>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../resume">Resume</a></li>
+                    <li><a href="../courses">Courses</a></li>
+                    <li><a href="../favorites">Favorites</a></li>
+                    <li><a href="../blog">Blog</a></li>
+                    <li><a href="../availability">Availability</a></li>
                 </ul>
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                     <span class="theme-toggle-slider"></span>
                 </button>
             </div>
         </nav>
-    </div>
-    <main>
 
-    <header class="site-header">
-        <div class="site-header-inner">
-            <h1 class="site-title">My Favorites</h1>
-            <p class="favorites-intro">Here are some of my favorite stuff.</p>
-        </div>
-    </header>
+        <header class="site-header page">
+            <h1>Favorites</h1>
+            <p>Some of my favorite games, movies, anime and music.</p>
+        </header>
 
-    <section id="favorites" class="favorites-section-main">
-        <div class="favorites-section">
-            <div class="favorites-categories">
-                <div class="favorite-category">
-                    <h2>Games</h2>
-                    <div class="favorites-grid">
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img decoding="async" src="hollowknight.jpeg" alt="Hollow Knight" />
-                            </div>
-                            <h3>Hollow Knight</h3>
-                        </div>
+        <main class="page">
+            <section class="shelf">
+                <h2>Games</h2>
+                <ul class="covers">
+                    <li><img decoding="async" src="hollowknight.jpeg" alt="" width="300" height="400"><p>Hollow Knight</p></li>
+                    <li><img decoding="async" src="13sentinels.jpg" alt="" width="300" height="400"><p>13 Sentinels: Aegis Rim</p></li>
+                    <li><img decoding="async" src="xenoblade2.jpg" alt="" width="296" height="400"><p>Xenoblade Chronicles 2</p></li>
+                    <li><img decoding="async" src="smtnocturne.jpeg" alt="" width="400" height="400"><p>Shin Megami Tensei: Nocturne</p></li>
+                </ul>
+            </section>
 
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img decoding="async" src="13sentinels.jpg" alt="13 Sentinels: Aegis Rim" />
-                            </div>
-                            <h3>13 Sentinels: Aegis Rim</h3>
-                        </div>
+            <section class="shelf">
+                <h2>Movies</h2>
+                <ul class="covers">
+                    <li><img loading="lazy" decoding="async" src="acrossspiderverse.jpg" alt="" width="263" height="400"><p>Spider-Man: Across the Spider-Verse</p></li>
+                    <li><img loading="lazy" decoding="async" src="chainsaw_man.jpg" alt="" width="267" height="374"><p>Chainsaw Man: Reze Arc</p></li>
+                    <li><img loading="lazy" decoding="async" src="parasite.jpg" alt="" width="270" height="400"><p>Parasite</p></li>
+                    <li><img loading="lazy" decoding="async" src="paradoxspiral.jpg" alt="" width="289" height="400"><p>Garden of Sinners: Paradox Spiral</p></li>
+                </ul>
+            </section>
 
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img decoding="async" src="xenoblade2.jpg" alt="Xenoblade Chronicles 2" />
-                            </div>
-                            <h3>Xenoblade Chronicles 2</h3>
-                        </div>
+            <section class="shelf">
+                <h2>Anime</h2>
+                <ul class="covers">
+                    <li><img loading="lazy" decoding="async" src="psycho_pass.png" alt="" width="266" height="375"><p>Psycho-Pass</p></li>
+                    <li><img loading="lazy" decoding="async" src="aot.jpg" alt="" width="272" height="400"><p>Attack on Titan</p></li>
+                    <li><img loading="lazy" decoding="async" src="durarara.jpg" alt="" width="267" height="400"><p>Durarara</p></li>
+                    <li><img loading="lazy" decoding="async" src="fmab.jpg" alt="" width="286" height="400"><p>Fullmetal Alchemist: Brotherhood</p></li>
+                </ul>
+            </section>
 
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img decoding="async" src="smtnocturne.jpeg" alt="Shin Megami Tensei: Nocturne" />
-                            </div>
-                            <h3>Shin Megami Tensei: Nocturne</h3>
-                        </div>
-                    </div>
+            <section class="shelf">
+                <h2>Music</h2>
+                <div class="music-grid">
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6I1xSQQzaZfVSWfBWy8Efa?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6NtVX4qwWMmAtNFaG485iq?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4oE7MyJhqSD3BaHRpNs8Nl?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6ZxPofP51IZY0GOepgf0xQ?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4Vq0kwnZXM8SnS7ilQ9qRa?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2OZVskV28xxJjjhQqKTLSg?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
+            </section>
+        </main>
 
-
-                <div class="favorite-category">
-                    <h2>Movies</h2>
-                    <div class="favorites-grid">
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="acrossspiderverse.jpg" alt="Spider-Man: Across the Spider-Verse" />
-                            </div>
-                            <h3>Spider-Man: Across the Spider-Verse</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="chainsaw_man.jpg" alt="Chainsaw Man: Reze Arc" />
-                            </div>
-                            <h3>Chainsaw Man: Reze Arc</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="parasite.jpg" alt="Parasite" />
-                            </div>
-                            <h3>Parasite</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="paradoxspiral.jpg" alt="Garden of Sinners: Paradox Spiral" />
-                            </div>
-                            <h3>Garden of Sinners: Paradox Spiral</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="favorite-category">
-                    <h2>Anime</h2>
-                    <div class="favorites-grid">
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="psycho_pass.png" alt="Psycho-Pass" />
-                            </div>
-                            <h3>Psycho-Pass</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="aot.jpg" alt="Attack on Titan" />
-                            </div>
-                            <h3>Attack on Titan</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="durarara.jpg" alt="Durarara" />
-                            </div>
-                            <h3>Durarara</h3>
-                        </div>
-
-                        <div class="favorite-item">
-                            <div class="favorite-image">
-                                <img loading="lazy" decoding="async" src="fmab.jpg" alt="Fullmetal Alchemist: Brotherhood" />
-                            </div>
-                            <h3>Fullmetal Alchemist: Brotherhood</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="favorite-category">
-                    <h2>Music</h2>
-                    <div class="favorites-grid music-grid">
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" 
-                                src="https://open.spotify.com/embed/track/6I1xSQQzaZfVSWfBWy8Efa?utm_source=generator" 
-                                width="100%" height="152" frameBorder="0" allowfullscreen="" 
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                                loading="lazy"></iframe>
-                        </div>
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" 
-                                src="https://open.spotify.com/embed/track/6NtVX4qwWMmAtNFaG485iq?utm_source=generator" 
-                                width="100%" height="152" frameBorder="0" allowfullscreen="" 
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                                loading="lazy"></iframe>
-                        </div>
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px"
-                                src="https://open.spotify.com/embed/track/4oE7MyJhqSD3BaHRpNs8Nl?utm_source=generator"
-                                width="100%" height="152" frameBorder="0" allowfullscreen=""
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                                loading="lazy"></iframe>
-                        </div>
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px" 
-                                src="https://open.spotify.com/embed/track/6ZxPofP51IZY0GOepgf0xQ?utm_source=generator" 
-                                width="100%" height="152" frameBorder="0" allowfullscreen="" 
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                                loading="lazy"></iframe>
-                        </div>
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px"
-                                src="https://open.spotify.com/embed/track/4Vq0kwnZXM8SnS7ilQ9qRa?utm_source=generator"
-                                width="100%" height="152" frameBorder="0" allowfullscreen=""
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                                loading="lazy"></iframe>
-                        </div>
-                        <div class="music-embed-wrapper">
-                            <iframe title="Spotify song player" data-testid="embed-iframe" style="border-radius:12px"
-                                src="https://open.spotify.com/embed/track/2OZVskV28xxJjjhQqKTLSg?utm_source=generator"
-                                width="100%" height="152" frameBorder="0" allowfullscreen=""
-                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                                loading="lazy"></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    </main>
-    <footer id="copyright">
-        <p id="copyright2">© 2026 Michael Zuo. All rights reserved.</p>
-    </footer>
-
-</body>
-
+        <footer class="site-footer page">
+            <p id="copyright2">© 2026 Michael Zuo</p>
+        </footer>
+    </body>
 </html>
