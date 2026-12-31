@@ -12,7 +12,7 @@
     font-display: swap;
 }
 
-/* Colours: New York at night, and at dusk for light mode */
+/* Colours: New York by day, and at night for dark mode */
 :root {
     color-scheme: light;
     --night: #070b2a;
@@ -25,8 +25,31 @@
     --text-soft: #575084;
     --link: #3a2fc4;
     --line: #d9d2f5;
-    --sky: linear-gradient(#1c1658, #5b2a8c 50%, #d4508f 88%);
-    --horizon: linear-gradient(transparent, #c3a5ee 45%, #e58bb4);
+    --sky: linear-gradient(#a8cbfa, #d6e4fd 50%, #fbe3e6 88%);
+    --horizon: linear-gradient(transparent, #cfdfff 45%, #fbdfe6);
+    /* The city: which drawing, and the colors of the things that move on top of it */
+    --city: url('skyline-day.svg');
+    --city-lit: url('skyline-day.svg#lit');     /* windows already on, so they don't switch on again at every page change */
+    --city-more: url('skyline-more-day.svg#lit');
+    --city-text: #17123f;
+    --city-accent: #3a2fc4;
+    --city-veil: linear-gradient(90deg, rgb(238 243 255 / 0.88) 24%, rgb(238 243 255 / 0) 60%);
+    --city-panel: rgb(247 249 255 / 0.94);
+    --tower-wall: #9dade0;
+    --tower-pane: #eef5ff;
+    --tower-frame: #7c8bbb;
+    --tower-glow: 0 0 3rem rgb(90 120 200 / 0.3);
+    --screen-frame: #ffffff;
+    --screen-glow: 0 0.25rem 1.25rem rgb(60 80 150 / 0.35);
+    --pane-lit: #ffffff;
+    --pane-lit-cool: #dcebff;
+    --pane-off: #7b8fcb;
+    --pane-off-edge: none;
+    --pane-warm: #ffedc2;
+    --pane-violet: #cfc0f2;
+    --house-off: #5b4256;
+    --house-on: #e6eefb;
+    --night-only: hidden;
     --haze: radial-gradient(48rem 26rem at 88% -6rem, #f7bfdc, transparent), radial-gradient(44rem 24rem at 0 -10rem, #cfc4ff, transparent);
     /* Neon: how lit-up text and frames look */
     --neon: #3a2fc4;
@@ -44,6 +67,31 @@
     --line: #232c6b;
     --sky: linear-gradient(#050820, #0a1450 50%, #1d3aa6 88%);
     --horizon: linear-gradient(transparent, #0c1a5e);
+    --city: url('skyline.svg');
+    --city-lit: url('skyline.svg#lit');
+    --city-more: url('skyline-more.svg#lit');
+    --city-text: #dbe2f7;
+    --city-accent: #86d3ec;
+    --city-veil: linear-gradient(90deg, rgb(7 11 42 / 0.86) 24%, rgb(7 11 42 / 0) 60%);
+    --city-panel: rgb(7 11 42 / 0.9);
+    --tower-wall: #0a1140;
+    --tower-pane: #64a9d4;
+    --tower-frame: #3f5fe0;
+    --tower-glow: 0 0 5rem rgb(63 134 255 / 0.45);
+    --screen-frame: var(--cyan);
+    --screen-glow: 0 0 1.75rem rgb(99 226 255 / 0.55);
+    --pane-lit: #ffd58a;
+    --pane-lit-cool: #8fc4ff;
+    --pane-off: #151b56;
+    --pane-off-edge: 0 0 0 1px #151b56;     /* covers the window's edges too */
+    --pane-warm: #ffcf7d;
+    --pane-violet: #a58cf0;
+    --house-off: #2b1426;
+    --house-on: #ffd98f;
+    --sparkle: #ffc04a;
+    --sparkle-cool: #63e2ff;
+    --sparkle-warm: #ff8f7a;
+    --night-only: visible;
     --haze: radial-gradient(48rem 26rem at 88% -6rem, #2145c4, transparent), radial-gradient(44rem 24rem at 0 -10rem, #5a1f86, transparent);
     --neon: #5cb8d6;
     --neon-text: #86d3ec;
@@ -116,12 +164,12 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     padding-right: 11vw;     /* leaves the bridge in view */
     min-height: 100vh;
     min-height: 100svh;
-    color: #dbe2f7;
-    /* Darker on the left so the text stays easy to read over the city. The skyline is
+    color: var(--city-text);
+    /* Plainer on the left so the text stays easy to read over the city. The skyline is
        always as tall as the page, so its waterline sits 88% of the way down. */
     background:
-        linear-gradient(90deg, rgb(7 11 42 / 0.86) 24%, rgb(7 11 42 / 0) 60%),
-        url('skyline.svg') right bottom / auto 100% repeat-x,
+        var(--city-veil),
+        var(--city) right bottom / auto 100% repeat-x,
         var(--sky);
 }
 .title-screen a { color: inherit; }
@@ -140,10 +188,10 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     display: flex;
     flex-direction: column;
     margin: 17vh 0 12vh;
-    border: 1px solid #3f5fe0;
+    border: 1px solid var(--tower-frame);
     border-bottom: 0;
-    background: #0a1140;
-    box-shadow: 0 0 5rem rgb(63 134 255 / 0.45);
+    background: var(--tower-wall);
+    box-shadow: var(--tower-glow);
 }
 .title-photo img {
     width: calc(100% - 1.25rem);
@@ -151,8 +199,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     margin: 0.625rem;
     object-fit: cover;
     object-position: 50% 35%;
-    outline: 2px solid var(--cyan);
-    box-shadow: 0 0 1.75rem rgb(99 226 255 / 0.55);
+    outline: 2px solid var(--screen-frame);
+    box-shadow: var(--screen-glow);
 }
 /* Windows below the screen, 10 x 9px on a 17px grid. script.js fades some of them. */
 .tower-windows {
@@ -163,8 +211,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     margin: 0.625rem auto 0;
     overflow: hidden;
     background:
-        repeating-linear-gradient(90deg, transparent 0 10px, #0a1140 10px 17px),
-        repeating-linear-gradient(#64a9d4 0 9px, transparent 9px 17px);
+        repeating-linear-gradient(90deg, transparent 0 10px, var(--tower-wall) 10px 17px),
+        repeating-linear-gradient(var(--tower-pane) 0 9px, transparent 9px 17px);
 }
 
 .menu { position: relative; padding-left: 2.5rem; list-style: none; }
@@ -173,7 +221,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     grid-template-columns: 17rem minmax(0, 1fr);
     align-items: center;
     gap: 1.5rem;
-    min-height: clamp(4rem, 9.5vh, 5.25rem);
+    min-height: clamp(3.5rem, 7.75vh, 5.25rem);
     margin-left: -0.75rem;     /* room for the focus outline */
     padding-left: 0.75rem;
     text-decoration: none;
@@ -187,14 +235,14 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     transition: color 140ms ease-out;
 }
 /* The selected option takes on the color of the neon. */
-.is-current .menu-name { color: #86d3ec; }
+.is-current .menu-name { color: var(--city-accent); }
 .menu-preview {
     justify-self: start;
     max-width: 24rem;
     padding: 0.25rem 0.875rem;
     line-height: 1.4;
-    background: rgb(7 11 42 / 0.9);
-    border-left: 3px solid var(--cyan);
+    background: var(--city-panel);
+    border-left: 3px solid var(--city-accent);
 }
 .menu-covers { display: flex; gap: 0.5rem; }
 .menu-covers img { width: auto; height: 4rem; }
@@ -217,7 +265,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 /* With a mouse, only the word itself is the target, so the cursor and the click area agree. */
 @media (hover: hover) and (min-width: 1000px) {
     .menu-link { pointer-events: none; }
-    .menu-name { justify-self: start; padding-block: 0.5rem; pointer-events: auto; }
+    .menu-name { justify-self: start; padding-block: 0.25rem; pointer-events: auto; }
+    .menu-covers img { height: 3rem; }
 }
 
 /* Touch screens have nothing to point with, so there's no cursor to leave room for. */
@@ -286,8 +335,8 @@ body:has(.site-footer)::after {
     margin-top: auto;
     padding-right: min(80rem, 100%);     /* the drawing is 80rem wide */
     background:
-        url('skyline.svg') right bottom / auto 30rem no-repeat border-box,
-        url('skyline-more.svg') right bottom / auto 30rem repeat-x content-box,
+        var(--city-lit) right bottom / auto 30rem no-repeat border-box,
+        var(--city-more) right bottom / auto 30rem repeat-x content-box,
         var(--horizon) border-box;
     -webkit-mask-image: linear-gradient(transparent, #000 2.25rem);
     mask-image: linear-gradient(transparent, #000 2.25rem);
@@ -316,6 +365,48 @@ body:has(.site-footer)::after {
 .covers p { margin-top: 0.625rem; line-height: 1.4; }
 
 /* Resume */
+/* The PDF link is a subway sign: black enamel, a stripe along the top, the
+   yellow R train bullet (R for resume) and the gold cursor. It stays dark in light mode. */
+.subway-sign {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.875rem 1rem 0.625rem 0.875rem;
+    color: #cdd6f2;
+    background: linear-gradient(#97a3d6, #97a3d6) 0 0.3rem / 100% 2px no-repeat, #0b0d18;
+    border: 1px solid #2c3568;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.subway-sign::before {
+    content: 'R';
+    content: 'R' / '';      /* decoration, so screen readers skip it */
+    flex: none;
+    width: 1.75rem;
+    border-radius: 50%;
+    color: #0b0d18;
+    background: var(--gold);
+    line-height: 1.75rem;
+    text-align: center;
+}
+.subway-sign::after {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.75rem;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: transform 200ms ease-out;
+}
+.subway-sign:hover, .subway-sign:focus-visible { color: #86d3ec; border-color: #5cb8d6; box-shadow: 0 0 1.25rem rgb(99 226 255 / 0.2); }
+.subway-sign:hover::after, .subway-sign:focus-visible::after { transform: translateX(0.15rem); }
+.subway-sign:focus-visible { outline-color: var(--neon); }
+
 .resume-section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem 3rem; }
 .resume-section + .resume-section { margin-top: 3.5rem; }
 .resume-section h2 { font-size: 1.375rem; }
@@ -328,6 +419,28 @@ body:has(.site-footer)::after {
 .skills dt { font-weight: 700; }
 .skills dd { margin: 0; }
 .skill + .skill { margin-top: 1.25rem; }
+
+/* Projects */
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: start; gap: 2rem 3.5rem; }
+.project + .project { margin-top: 4rem; }
+.project-facts { margin-top: 0.25rem; color: var(--text-soft); }
+.project-facts + p { margin-top: 1rem; }
+.project h3 { margin: 1.5rem 0 0.25rem; }
+.project ul { margin-top: 0.375rem; padding-left: 1.125rem; }
+.project li + li { margin-top: 0.375rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 1.25rem; }
+.project-links a { padding-block: 0.5rem; font-weight: 700; }
+.project-shot { margin: 0.5rem 0 0; }
+.project-shot img { display: block; width: 100%; height: auto; border-radius: 1rem; outline: 2px solid var(--neon); }
+.project-shot figcaption { margin-top: 0.75rem; color: var(--text-soft); font-size: 0.9375rem; line-height: 1.5; }
+
+.project .poker { padding: 1.25rem 1.5rem 1.5rem; border-radius: 1rem; outline: 2px solid var(--neon); color: #dbe2f7; background: #0a1140; }
+.poker p { font-weight: 700; }
+.project .cards { display: flex; gap: 0.625rem; margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
+.project .card { width: 3.25rem; margin: 0; padding: 0.375rem 0.5rem; border-radius: 0.375rem; color: #11163a; background: #dbe2f7; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+.project .card.is-red { color: #b3203f; }
+.poker-bar { height: 0.625rem; margin-top: 0.5rem; border-radius: 1rem; background: linear-gradient(90deg, var(--gold) 70%, #2c3a86 70%); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Blog */
 .blog-post, .blog-content { max-width: 40rem; }
@@ -394,19 +507,19 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 }
 
 /* Small things that slowly fade in and out: windows, and reflections on the water. */
-.city-fade { position: absolute; width: 0.292%; height: 1%; background: #ffd58a; opacity: 0; animation: fade 30s ease-in-out infinite; }
-.city-fade.goes-dark { background: #151b56; box-shadow: 0 0 0 1px #151b56; }     /* covers the window's edges too */
-.city-fade.lights-up:nth-of-type(3n) { background: #8fc4ff; }
+.city-fade { position: absolute; width: 0.292%; height: 1%; background: var(--pane-lit); opacity: 0; animation: fade 30s ease-in-out infinite; }
+.city-fade.goes-dark { background: var(--pane-off); box-shadow: var(--pane-off-edge); }
+.city-fade.lights-up:nth-of-type(3n) { background: var(--pane-lit-cool); }
 .city-fade.house { width: 0.333%; height: 1.333%; }
-.city-fade.house.goes-dark { background: #2b1426; box-shadow: 0 0 0 1px #2b1426; }
-.city-fade.house.lights-up { background: #ffd98f; }
+.city-fade.house.goes-dark { background: var(--house-off); box-shadow: 0 0 0 1px var(--house-off); }
+.city-fade.house.lights-up { background: var(--house-on); }
 .city-fade.floor { width: 10px; height: 9px; }
-.city-fade.floor.goes-dark { background: #0a1140; box-shadow: none; }
-.city-fade.floor.turns-warm { background: #ffcf7d; }
-.city-fade.floor.turns-violet { background: #a58cf0; }
-.city-fade.shimmer { width: 2.2%; height: 0.4%; background: #ffc04a; animation-name: shimmer; }
-.city-fade.shimmer:nth-of-type(3n) { width: 1.6%; background: #63e2ff; }
-.city-fade.shimmer:nth-of-type(3n + 1) { width: 1.8%; background: #ff8f7a; }
+.city-fade.floor.goes-dark { background: var(--tower-wall); box-shadow: none; }
+.city-fade.floor.turns-warm { background: var(--pane-warm); }
+.city-fade.floor.turns-violet { background: var(--pane-violet); }
+.city-fade.shimmer { width: 2.2%; height: 0.4%; background: var(--sparkle, #ffffff); animation-name: shimmer; }
+.city-fade.shimmer:nth-of-type(3n) { width: 1.6%; background: var(--sparkle-cool, #ffffff); }
+.city-fade.shimmer:nth-of-type(3n + 1) { width: 1.8%; background: var(--sparkle-warm, #ffffff); }
 @keyframes fade { 0%, 8% { opacity: 0; } 38%, 54% { opacity: 1; } 84%, 100% { opacity: 0; } }
 @keyframes shimmer { 0%, 100% { opacity: 0; transform: translateX(0); } 50% { opacity: 0.7; transform: translateX(-40%); } }
 
@@ -424,6 +537,8 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 .city-crown:nth-of-type(2) { animation-delay: 30s; }
 .city-crown:nth-of-type(3) { animation-delay: 60s; }
 @keyframes crown { 0% { opacity: 0; } 9%, 25% { opacity: 1; } 34%, 100% { opacity: 0; } }
+
+.city-glow, .city-crown { visibility: var(--night-only); }     /* spotlights are off by day */
 
 @media (min-aspect-ratio: 8/3) { .title-screen .city-frame { width: 100%; height: auto; } }
 @media (max-width: 720px) {
@@ -555,10 +670,9 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 }
 .blackout:has(a:hover)::before, .blackout:has(a:focus-visible)::before { filter: none; }
 .blackout p { max-width: 32rem; margin-top: 1rem; }
+.blackout-links { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1.5rem; }
 .blackout-home {
     position: relative;
-    display: inline-block;
-    margin-top: 1.5rem;
     padding: 0.5rem 0 0.5rem 1.75rem;
     color: inherit;
     font-size: 1.625rem;
@@ -579,6 +693,38 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 }
 .blackout-home:hover, .blackout-home:focus-visible { color: #86d3ec; }
 
+/* ---------- Moving between pages ----------
+   The text slides one way going forward and the other way going back, the side menu stays
+   put, and the city fades. script.js sets the direction. Browsers without this just load
+   the page as usual. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .navtop { view-transition-name: site-menu; }
+    .site-header, .title-intro { view-transition-name: heading-in; }
+    main.page, main.wrap, .menu { view-transition-name: content-in; }
+    /* The page being left uses other names, so its text slides out instead of
+       stretching into the new page's text. */
+    .is-leaving :is(.site-header, .title-intro) { view-transition-name: heading-out; }
+    .is-leaving :is(main.page, main.wrap, .menu) { view-transition-name: content-out; }
+
+    :root { --slide: 2.5rem; }
+    :root:active-view-transition-type(back) { --slide: -2.5rem; }
+    ::view-transition-group(*) { animation-duration: 370ms; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 370ms; }
+    ::view-transition-old(heading-out), ::view-transition-old(content-out) { animation: page-out 120ms ease-in both; }
+    ::view-transition-new(heading-in), ::view-transition-new(content-in) { animation: page-in 260ms 110ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+    /* Switching between day and night fades the whole page at once, with nothing sliding. */
+    .is-changing-light :is(.navtop, .site-header, .title-intro, main.page, main.wrap, .menu) { view-transition-name: none; }
+    .is-changing-light::view-transition-group(root),
+    .is-changing-light::view-transition-old(root),
+    .is-changing-light::view-transition-new(root) { animation-duration: 700ms; }
+
+    @keyframes page-out { to { opacity: 0; transform: translateX(calc(var(--slide) * -1)); } }
+    @keyframes page-in { from { opacity: 0; transform: translateX(var(--slide)); } }
+}
+
 /* ---------- Smaller screens ---------- */
 /* Ultra-wide windows: stretch the city across rather than repeating it. */
 @media (min-aspect-ratio: 8/3) {
@@ -588,6 +734,7 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 @media (max-width: 1160px) {
     .title-screen { grid-template-columns: minmax(0, 1fr) 23vw; padding-right: 5vw; }
     .menu-link { grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem; }
+    .title-main { gap: 1.25rem; }
 }
 
 @media (max-width: 999px) {
@@ -605,7 +752,7 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
     .title-screen {
         grid-template-columns: minmax(0, 1fr);
         padding: 0 0 19rem;
-        background: url('skyline.svg') right bottom / auto 26rem repeat-x, var(--sky);
+        background: var(--city) right bottom / auto 26rem repeat-x, var(--sky);
     }
     .title-photo { grid-row: 1; margin: 1.25rem 1.25rem 0; border: 0; background: none; }
     .title-photo img { width: 100%; height: 44svh; min-height: 17rem; margin: 0; object-position: 50% 42%; }
@@ -620,6 +767,7 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 
     .courses-columns { grid-template-columns: minmax(0, 1fr); }
     .resume-section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .project { grid-template-columns: minmax(0, 1fr); }
 
     .covers { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1.5rem 1rem; }
     .covers li { width: auto; align-self: start; }
