@@ -60,21 +60,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 });
 
-// ---- Moving between pages ----
-// style.css has the animation. This marks the page being left, and tells the new page
-// whether the visitor went back or forward. pagereveal also runs when the Back button
-// restores a page from memory, so the mark is cleared there.
-window.addEventListener('pageswap', function (e) {
-    if (e.viewTransition) document.documentElement.classList.add('is-leaving');
-});
-window.addEventListener('pagereveal', function (e) {
-    document.documentElement.classList.remove('is-leaving');
-    const nav = window.navigation && navigation.activation;
-    if (!e.viewTransition || !e.viewTransition.types || !nav || !nav.from) return;
-    const goingBack = nav.navigationType === 'traverse' && nav.entry.index < nav.from.index;
-    e.viewTransition.types.add(goingBack ? 'back' : 'forward');
-});
-
 (function () {
     const root = document.documentElement;
 
@@ -155,6 +140,45 @@ window.addEventListener('pagereveal', function (e) {
         const parts = path.split('/');
         return SECTIONS.find(function (s) { return parts.includes(s); }) || 'home';
     }
+
+    // ---- Moving between pages ----
+    // style.css has the animation. This marks the page being left, tells the new page which
+    // way to slide, and picks the word that glides between the home menu and the side menu.
+    const pathOf = function (entry) { return entry && entry.url ? new URL(entry.url).pathname : null; };
+
+    // Going between home and a section: name that section's word on the page being shown.
+    // Both pages give their word the same name, so the browser moves one into the other.
+    function markWord(here, there) {
+        document.querySelectorAll('.is-gliding').forEach(function (el) { el.classList.remove('is-gliding'); });
+        if (here === null || there === null) return;
+        const from = sectionOf(here), to = sectionOf(there);
+        if ((from === 'home') === (to === 'home')) return;
+        const section = from === 'home' ? to : from;
+        document.querySelectorAll('.menu-link, .navis a').forEach(function (link) {
+            if (sectionOf(link.pathname) === section) (link.querySelector('.menu-name') || link).classList.add('is-gliding');
+        });
+    }
+
+    window.addEventListener('pageswap', function (e) {
+        if (!e.viewTransition) return;
+        root.classList.add('is-leaving');
+        if (e.activation) markWord(location.pathname, pathOf(e.activation.entry));
+    });
+    // Also runs when the Back button restores a page from memory, so old marks are cleared here.
+    window.addEventListener('pagereveal', function (e) {
+        root.classList.remove('is-leaving');
+        markWord(null, null);
+        const nav = window.navigation && navigation.activation;
+        if (!e.viewTransition || !nav || !nav.from) return;
+        markWord(location.pathname, pathOf(nav.from));
+        e.viewTransition.finished.finally(function () { markWord(null, null); });
+        if (!e.viewTransition.types) return;
+        const goingBack = nav.navigationType === 'traverse'
+            ? nav.entry.index < nav.from.index
+            : sectionOf(location.pathname) === 'home';
+        e.viewTransition.types.add(goingBack ? 'back' : 'forward');
+        if (sectionOf(location.pathname) === 'home') e.viewTransition.types.add('home');
+    });
 
     // "/resume/index.html", "/resume/" and "/resume" all mean the same page.
     function normalize(path) {
@@ -295,14 +319,11 @@ document.addEventListener('DOMContentLoaded', function () {
             820.5, 599,  448.5, 697,  601.5, 592,
         ],
         'lights-up': [
-            1551.5, 536,  1579.5, 554,  1551.5, 500,  1565.5, 518,  1551.5, 574,  1593.5, 610,  1593.5, 482,
-            1765.5, 510,  1779.5, 528,  1793.5, 606,  1737.5, 588,  1765.5, 438,  1793.5, 510,  1793.5, 474,  1751.5, 528,
-            1765.5, 606,  1793.5, 420,  1793.5, 438,  1779.5, 456,  1793.5, 546,  1867.5, 564,  1881.5, 492,  1881.5, 600,
-            1867.5, 510,  1895.5, 440,  1853.5, 582,  1881.5, 528,  1365.5, 558,  1351.5, 612,  1351.5, 540,  1351.5, 522,
-            2038.5, 476,  2052.5, 458,  2038.5, 494,  2038.5, 584,  2155.5, 612,  2052.5, 620,
-            2052.5, 422,  1944.5, 560,  1944.5, 578,  1972.5, 524,  2052.5, 602,  476.5, 661,  545.5, 628,
-            743.5, 584,  890, 645,  696.5, 701,  696.5, 737,  559.5, 610,  601.5, 754,  834.5, 743,  654.5, 647,  682.5, 611,
-            654.5, 719,  654.5, 575,  545.5, 682,
+            1551.5, 536,  1579.5, 554,  1551.5, 500,  1565.5, 518,  1551.5, 574,  1593.5, 610,  1765.5, 510,  1779.5, 528,  1793.5, 606,  1737.5, 588,  1765.5, 438,  1751.5, 528,
+            1765.5, 606,  1779.5, 456,  1867.5, 564,  1881.5, 492,  1881.5, 600,  1867.5, 510,  1853.5, 582,  1881.5, 528,  1365.5, 558,  1351.5, 612,  1351.5, 540,  1351.5, 522,
+            2038.5, 476,  2052.5, 458,  2038.5, 494,  2038.5, 584,  2155.5, 612,  2052.5, 620,  2052.5, 422,  1944.5, 560,  1944.5, 578,  1972.5, 524,  2052.5, 602,  476.5, 661,
+            545.5, 628,  743.5, 584,  890, 645,  696.5, 701,  696.5, 737,  559.5, 610,  601.5, 754,  834.5, 743,  654.5, 647,  682.5, 611,  654.5, 719,  654.5, 575,
+            545.5, 682,
         ],
         // the same for the bigger windows of the brownstones
         'house goes-dark': [
