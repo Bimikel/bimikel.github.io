@@ -62,7 +62,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 (function () {
     const root = document.documentElement;
-    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     // ---- Theme ----
 
@@ -76,16 +75,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // A theme the visitor picked wins; otherwise follow their system setting.
-    root.setAttribute('data-theme', savedTheme() || (darkQuery.matches ? 'dark' : 'light'));
-
-    // If the system setting changes and the visitor never picked a theme, follow it.
-    darkQuery.addEventListener('change', function (e) {
-        if (!savedTheme()) {
-            root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-            syncToggleState();
-        }
-    });
+    // Night (dark) is the default for everyone; a theme the visitor picked wins.
+    root.setAttribute('data-theme', savedTheme() || 'dark');
 
     // Tell screen readers whether dark mode is on (the sun/moon icon is visual only).
     function syncToggleState() {
