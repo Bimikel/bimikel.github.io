@@ -112,8 +112,8 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 /* ---------- Home: title screen ---------- */
 .title-screen {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 29vw;
-    padding-right: 9vw;     /* leaves the bridge in view */
+    grid-template-columns: minmax(0, 1fr) 23vw;
+    padding-right: 11vw;     /* leaves the bridge in view */
     min-height: 100vh;
     min-height: 100svh;
     color: #dbe2f7;
@@ -139,7 +139,7 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 .title-photo {
     display: flex;
     flex-direction: column;
-    margin: 9vh 0 12vh;
+    margin: 17vh 0 12vh;
     border: 1px solid #3f5fe0;
     border-bottom: 0;
     background: #0a1140;
@@ -147,22 +147,24 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
 }
 .title-photo img {
     width: calc(100% - 1.25rem);
-    height: 62vh;
+    height: 44vh;
     margin: 0.625rem;
     object-fit: cover;
     object-position: 50% 35%;
     outline: 2px solid var(--cyan);
     box-shadow: 0 0 1.75rem rgb(99 226 255 / 0.55);
 }
-/* Floors below the screen */
-.title-photo::after {
-    content: '';
+/* Windows below the screen, 10 x 9px on a 17px grid. script.js fades some of them. */
+.tower-windows {
+    position: relative;
     flex: 1;
-    margin: 0.5rem 0.75rem 0;
+    width: calc(100% - 1.5rem);
+    width: calc(round(down, 100% - 1.5rem, 17px) - 7px);     /* whole windows only */
+    margin: 0.625rem auto 0;
+    overflow: hidden;
     background:
-        repeating-linear-gradient(90deg, transparent 0 14px, #0a1140 14px 20px),
-        repeating-linear-gradient(#7fd4ff 0 5px, transparent 5px 15px);
-    opacity: 0.75;
+        repeating-linear-gradient(90deg, transparent 0 10px, #0a1140 10px 17px),
+        repeating-linear-gradient(#64a9d4 0 9px, transparent 9px 17px);
 }
 
 .menu { position: relative; padding-left: 2.5rem; list-style: none; }
@@ -391,23 +393,44 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
     85%, 100% { transform: translateX(calc(100cqw - 100vw + 37rem)); opacity: 0; }
 }
 
-/* Windows going dark or lighting up: a small patch over one window of the drawing. */
-.city-window { position: absolute; width: 0.22%; height: 0.72%; background: #ffd58a; opacity: 0; animation: window 17s step-end infinite; }
-.city-window.goes-dark { width: 0.26%; height: 0.85%; background: #131850; }
-@keyframes window { 0% { opacity: 0; } 40% { opacity: 1; } 85% { opacity: 0; } }
+/* Small things that slowly fade in and out: windows, and reflections on the water. */
+.city-fade { position: absolute; width: 0.292%; height: 1%; background: #ffd58a; opacity: 0; animation: fade 30s ease-in-out infinite; }
+.city-fade.goes-dark { background: #151b56; box-shadow: 0 0 0 1px #151b56; }     /* covers the window's edges too */
+.city-fade.lights-up:nth-of-type(3n) { background: #8fc4ff; }
+.city-fade.house { width: 0.333%; height: 1.333%; }
+.city-fade.house.goes-dark { background: #2b1426; box-shadow: 0 0 0 1px #2b1426; }
+.city-fade.house.lights-up { background: #ffd98f; }
+.city-fade.floor { width: 10px; height: 9px; }
+.city-fade.floor.goes-dark { background: #0a1140; box-shadow: none; }
+.city-fade.floor.turns-warm { background: #ffcf7d; }
+.city-fade.floor.turns-violet { background: #a58cf0; }
+.city-fade.shimmer { width: 2.2%; height: 0.4%; background: #ffc04a; animation-name: shimmer; }
+.city-fade.shimmer:nth-of-type(3n) { width: 1.6%; background: #63e2ff; }
+.city-fade.shimmer:nth-of-type(3n + 1) { width: 1.8%; background: #ff8f7a; }
+@keyframes fade { 0%, 8% { opacity: 0; } 38%, 54% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes shimmer { 0%, 100% { opacity: 0; transform: translateX(0); } 50% { opacity: 0.7; transform: translateX(-40%); } }
+
+/* A soft glow that swells and fades around each landmark. */
+.city-glow { position: absolute; width: 9%; aspect-ratio: 1; opacity: 0; background: radial-gradient(closest-side, rgb(255 214 138 / 0.24), transparent); animation: glow 26s ease-in-out infinite; }
+.city-glow.trade { left: 55.1%; top: 27%; background: radial-gradient(closest-side, rgb(120 190 255 / 0.28), transparent); animation-duration: 31s; animation-delay: -9s; }
+.city-glow.chrysler { left: 60.6%; top: 35%; animation-delay: -18s; }
+.city-glow.empire { left: 67.4%; top: 26%; width: 12%; animation-duration: 37s; animation-delay: -5s; }
+.city-glow.bridge { left: 91.3%; top: 36%; width: 12%; background: radial-gradient(closest-side, rgb(255 168 110 / 0.24), transparent); animation-duration: 33s; animation-delay: -14s; }
+.city-glow.torch { left: 39.1%; top: 61.8%; width: 4%; animation-duration: 15s; }
+@keyframes glow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
 /* The top of the Empire State Building fades through other colors. */
-.city-crown { position: absolute; left: 72.25%; top: 33.55%; width: 2.35%; opacity: 0; animation: crown 48s ease-in-out infinite; }
-.city-crown:nth-of-type(2) { animation-delay: 12s; }
-.city-crown:nth-of-type(3) { animation-delay: 24s; }
-@keyframes crown { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 31%, 100% { opacity: 0; } }
+.city-crown { position: absolute; left: 72.25%; top: 33.55%; width: 2.35%; opacity: 0; animation: crown 120s ease-in-out infinite; }
+.city-crown:nth-of-type(2) { animation-delay: 30s; }
+.city-crown:nth-of-type(3) { animation-delay: 60s; }
+@keyframes crown { 0% { opacity: 0; } 9%, 25% { opacity: 1; } 34%, 100% { opacity: 0; } }
 
 @media (min-aspect-ratio: 8/3) { .title-screen .city-frame { width: 100%; height: auto; } }
 @media (max-width: 720px) {
     .title-screen > .city-life { top: auto; height: 26rem; -webkit-mask-image: none; mask-image: none; }
     .title-screen .city-ferry { animation-name: ferry; animation-duration: 120s; }
 }
-@media (prefers-reduced-motion: reduce) { .city-life { display: none; } }
+@media (prefers-reduced-motion: reduce) { .city-life, .tower-windows .city-fade { display: none; } }
 
 /* ---------- Side menu ---------- */
 /* Wide enough for a side menu: it sits left of the content and stays put while you scroll. */
@@ -516,7 +539,7 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
 }
 
 @media (max-width: 1160px) {
-    .title-screen { grid-template-columns: minmax(0, 1fr) 25vw; padding-right: 3vw; }
+    .title-screen { grid-template-columns: minmax(0, 1fr) 23vw; padding-right: 5vw; }
     .menu-link { grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem; }
 }
 
@@ -539,7 +562,7 @@ body:has(.site-footer) > .city-life .city-frame { height: 30rem; }
     }
     .title-photo { grid-row: 1; margin: 1.25rem 1.25rem 0; border: 0; background: none; }
     .title-photo img { width: 100%; height: 44svh; min-height: 17rem; margin: 0; object-position: 50% 42%; }
-    .title-photo::after { content: none; }
+    .tower-windows { display: none; }
     .menu { padding-left: 2rem; }
     .title-foot { column-gap: 1rem; }
     .title-foot .theme-toggle { margin-inline: -11px; }
