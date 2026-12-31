@@ -60,8 +60,37 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 });
 
+// ---- Moving between pages ----
+// style.css has the animation. This marks the page being left, and tells the new page
+// whether the visitor went back or forward. pagereveal also runs when the Back button
+// restores a page from memory, so the mark is cleared there.
+window.addEventListener('pageswap', function (e) {
+    if (e.viewTransition) document.documentElement.classList.add('is-leaving');
+});
+window.addEventListener('pagereveal', function (e) {
+    document.documentElement.classList.remove('is-leaving');
+    const nav = window.navigation && navigation.activation;
+    if (!e.viewTransition || !e.viewTransition.types || !nav || !nav.from) return;
+    const goingBack = nav.navigationType === 'traverse' && nav.entry.index < nav.from.index;
+    e.viewTransition.types.add(goingBack ? 'back' : 'forward');
+});
+
 (function () {
     const root = document.documentElement;
+
+    // Fade from one look to the other: day to night, or night to dusk. Browsers without
+    // view transitions, and visitors who prefer less motion, get an instant change.
+    let fading = null;
+    function fadeTo(change) {
+        if (!document.startViewTransition || document.hidden ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+        root.classList.add('is-changing-light');
+        const vt = fading = document.startViewTransition(change);
+        vt.ready.catch(function () {});     // skipped, for example by a second quick press
+        vt.finished.finally(function () {
+            if (fading === vt) root.classList.remove('is-changing-light');
+        });
+    }
 
     // ---- Theme ----
 
@@ -83,7 +112,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // minute, so it changes while the page is open.
     function setSky() {
         const hour = new Date().getHours();
-        root.setAttribute('data-sky', hour >= 17 && hour < 20 ? 'dusk' : 'night');
+        const sky = hour >= 17 && hour < 20 ? 'dusk' : 'night';
+        const before = root.getAttribute('data-sky');
+        if (sky === before) return;
+        const change = function () { root.setAttribute('data-sky', sky); };
+        if (before) fadeTo(change); else change();
     }
     setSky();
     setInterval(setSky, 60 * 1000);
@@ -96,16 +129,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function toggleTheme() {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        syncToggleState();
+        fadeTo(function () {
+            root.setAttribute('data-theme', next);
+            syncToggleState();
+        });
         try { localStorage.setItem('theme', next); } catch (e) {}
     }
+
+    // Fetch the other mode's drawings once the page has settled, so the city is ready
+    // to fade in the moment the button is pressed.
+    const here = document.currentScript.src;
+    window.addEventListener('load', function () {
+        const day = root.getAttribute('data-theme') === 'dark' ? '-day' : '';
+        ['skyline', 'skyline-more'].forEach(function (name) {
+            new Image().src = new URL(name + day + '.svg', here).href;
+        });
+    });
 
     // ---- Navigation ----
 
     // Which top-level section a path belongs to. Checks path segments
     // (not just the start) so it also works when opened from a local folder.
-    const SECTIONS = ['resume', 'courses', 'favorites', 'blog', 'availability'];
+    const SECTIONS = ['resume', 'projects', 'courses', 'favorites', 'blog', 'availability'];
     function sectionOf(path) {
         const parts = path.split('/');
         return SECTIONS.find(function (s) { return parts.includes(s); }) || 'home';

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Michael Zuo's Projects</title>
+        <meta name="description" content="Things Michael Zuo has built, including Crucible, a safe and fair place to run AI agents, and a fast poker engine.">
+        <!-- Preview card for links shared on LinkedIn, Twitter, messages and so on -->
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Michael Zuo's Projects">
+        <meta property="og:description" content="Things Michael Zuo has built, including Crucible, a safe and fair place to run AI agents, and a fast poker engine.">
+        <meta property="og:url" content="https://bimikel.github.io/projects/">
+        <meta property="og:image" content="https://bimikel.github.io/share-card.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Michael Zuo, over a drawing of the New York skyline at night">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" type="image/jpeg" href="../jackfrostcomp.jpg">
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js"></script>
+    </head>
+    <body>
+        <nav class="navtop page" aria-label="Main">
+            <div class="navtop-inner">
+                <ul class="navis">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../resume">Resume</a></li>
+                    <li><a href="../projects">Projects</a></li>
+                    <li><a href="../courses">Courses</a></li>
+                    <li><a href="../favorites">Favorites</a></li>
+                    <li><a href="../blog">Blog</a></li>
+                    <li><a href="../availability">Availability</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-slider"></span>
+                </button>
+            </div>
+        </nav>
+
+        <header class="site-header page">
+            <h1>Projects</h1>
+            <p>Things I've built, and what was hard about them.</p>
+        </header>
+
+        <main class="page">
+            <article class="project">
+                <div class="project-text">
+                    <h2>Crucible</h2>
+                    <p class="project-facts">July 2026. Finalist at the AGI House AutoResearch Hackathon, built with two teammates in Python and Docker.</p>
+                    <p>Crucible gives AI agents a sealed-off place to run their own code, then scores what they made. I built it to get a better understanding of agent environments.</p>
+                    <h3>What was tricky</h3>
+                    <p>Keeping the agents fair. An agent can write code that passes the tests it can see without solving the problem. So Crucible scores each solution again, on hidden tests in a fresh sandbox the agent never touched. A big gap between the two scores gives a cheater away.</p>
+                    <h3>What I worked on</h3>
+                    <ul>
+                        <li>The security proxy: agents never hold a password or key, and can only reach approved sites</li>
+                        <li>The log of every request it allows or blocks</li>
+                        <li>The view of how agents improve between rounds, with their code changes side by side</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://www.crucibleresearch.org/" target="_blank" rel="noopener noreferrer">Visit Crucible</a>
+                        <a href="https://github.com/jeffreyzhou-harvard/Crucible_AgentEnvironment" target="_blank" rel="noopener noreferrer">See the code on GitHub</a>
+                    </p>
+                </div>
+                <figure class="project-shot">
+                    <img src="crucible.png" alt="Crucible's scoreboard for four agents: two pass, one is marked overfit and one is marked blocked." width="932" height="570">
+                    <figcaption>From Crucible's home page: four agents on the same task. One only learned the visible tests, and one was blocked.</figcaption>
+                </figure>
+            </article>
+
+            <article class="project">
+                <div class="project-text">
+                    <h2>Poker engine</h2>
+                    <p class="project-facts">2026. Built on my own in Python and FastAPI.</p>
+                    <p>Give it your cards, the board and the hands your opponent might hold. It plays out 10,000 random deals, then tells you how often you'd win and how strong your spot is. I wanted to test what I know about poker and challenge myself to build my own engine.</p>
+                    <h3>What was hard</h3>
+                    <p>Evaluating that many hands in less than a second. My first version took about 3 seconds on my laptop. Now it takes about 0.04.</p>
+                    <h3>What made it fast</h3>
+                    <ul>
+                        <li>Scoring all seven cards in one pass, instead of checking all 21 five-card hands inside them</li>
+                        <li>Storing each card as a plain number</li>
+                        <li>Listing the opponent's possible hands once, not once for every deal</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Bimikel/pokerhand-evaluation" target="_blank" rel="noopener noreferrer">See the code on GitHub</a>
+                    </p>
+                </div>
+                <figure class="project-shot">
+                    <div class="poker">
+                        <p>Your hand</p>
+                        <ul class="cards">
+                            <li class="card"><span class="sr-only">Ace of spades</span><span aria-hidden="true">A<br>♠</span></li>
+                            <li class="card"><span class="sr-only">King of spades</span><span aria-hidden="true">K<br>♠</span></li>
+                        </ul>
+                        <p>The board</p>
+                        <ul class="cards">
+                            <li class="card"><span class="sr-only">Jack of spades</span><span aria-hidden="true">J<br>♠</span></li>
+                            <li class="card"><span class="sr-only">Seven of spades</span><span aria-hidden="true">7<br>♠</span></li>
+                            <li class="card is-red"><span class="sr-only">Two of diamonds</span><span aria-hidden="true">2<br>♦</span></li>
+                        </ul>
+                        <p class="poker-odds">You win about 70% of the time</p>
+                        <div class="poker-bar" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>A real result from the engine, against an opponent who only plays pairs, most hands with an ace, and king-queen.</figcaption>
+                </figure>
+            </article>
+        </main>
+
+        <footer class="site-footer page">
+            <p id="copyright2">© 2026 Michael Zuo</p>
+        </footer>
+    </body>
+</html>

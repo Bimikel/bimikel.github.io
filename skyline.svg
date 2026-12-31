@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900" fill="none">
-<style>.w0,.w1,.w2,.w3{animation:on .5s ease-out both}.w1{animation-delay:.25s}.w2{animation-delay:.5s}.w3{animation-delay:.8s}@keyframes on{from{opacity:0}}@media (prefers-reduced-motion:reduce){path{animation:none!important}}</style>
+<svg id="lit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900" fill="none">
+<style>.w0,.w1,.w2,.w3{animation:on .5s ease-out both}.w1{animation-delay:.25s}.w2{animation-delay:.5s}.w3{animation-delay:.8s}@keyframes on{from{opacity:0}}#lit:target path{animation:none}@media (prefers-reduced-motion:reduce){path{animation:none!important}}</style>
 <defs><filter id="b" x="0" y="0" width="2400" height="900" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter><filter id="c"><feGaussianBlur stdDeviation="12"/></filter><filter id="h" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="80"/></filter>
 <linearGradient id="p" x2="0" y2="1"><stop stop-color="#e8b48c"/><stop offset=".6" stop-color="#b8745c"/><stop offset="1" stop-color="#7d4356"/></linearGradient>
 <linearGradient id="k" x2="0" y2="1"><stop stop-color="#0c1a5e"/><stop offset="1" stop-color="#060a28"/></linearGradient></defs>
