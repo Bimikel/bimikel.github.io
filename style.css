@@ -151,8 +151,22 @@ h3 { font-size: 1.125rem; line-height: 1.4; }
     margin-top: -0.75rem;
     background: var(--yellow);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
-    transform: translateY(2.625rem);
+    opacity: 0;
+    pointer-events: none;
     transition: transform 140ms ease-out;
+}
+.menu.has-current .menu-cursor { opacity: 1; }
+
+/* With a mouse, only the word itself is the target, so the cursor and the click area agree. */
+@media (hover: hover) and (min-width: 1000px) {
+    .menu-link { pointer-events: none; }
+    .menu-name { justify-self: start; padding-block: 0.5rem; pointer-events: auto; }
+}
+
+/* Touch screens have nothing to point with, so there's no cursor to leave room for. */
+@media (hover: none) {
+    .menu.menu { padding-left: 0; }
+    .menu-cursor { display: none; }
 }
 
 /* With a mouse or keyboard, only the selected option shows its preview. */
