@@ -89,8 +89,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Night (dark) is the default for everyone; a theme the visitor picked wins.
-    root.setAttribute('data-theme', savedTheme() || 'dark');
+    // Follow the visitor's device setting, light or dark; a theme they picked here wins.
+    const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+    const deviceTheme = function () { return deviceDark.matches ? 'dark' : 'light'; };
+    root.setAttribute('data-theme', savedTheme() || deviceTheme());
+
+    // Devices can switch at sunset, so follow along while the page is open.
+    deviceDark.addEventListener('change', function () {
+        if (!savedTheme()) showTheme(deviceTheme());
+    });
 
     // ---- Sky ----
     // From 5 to 8pm on the visitor's clock the night sky is dusk. Rechecked every
@@ -112,12 +119,16 @@ document.addEventListener('DOMContentLoaded', function () {
         if (toggle) toggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
     }
 
-    function toggleTheme() {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    function showTheme(theme) {
         fadeTo(function () {
-            root.setAttribute('data-theme', next);
+            root.setAttribute('data-theme', theme);
             syncToggleState();
         });
+    }
+
+    function toggleTheme() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        showTheme(next);
         try { localStorage.setItem('theme', next); } catch (e) {}
     }
 
